@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Silent Curator - 个人博客</title>
+    <meta name="description" content="The Silent Curator - 关于技术、设计与哲学的思考空间">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/output.css">
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+    <header class="w-full top-0 px-6 py-10 bg-surface sticky z-50 backdrop-blur-md bg-surface/90">
+        <nav class="flex justify-between items-baseline max-w-5xl mx-auto w-full">
+            <a href="index.html" class="text-2xl font-bold font-headline text-on-surface">The Silent Curator</a>
+            <div class="hidden md:flex gap-8 items-center">
+                <div class="theme-toggle-container"></div>
+                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold border-b border-primary transition-colors duration-300">首页</a>
+                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">分类</a>
+                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">关于</a>
+                <a href="admin.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">写文章</a>
+                <a href="manage.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">管理</a>
+                <button id="searchToggle" class="p-2 hover:bg-surface-container-low transition-colors" aria-label="搜索">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+            </div>
+            <button id="mobileMenuToggle" class="md:hidden p-2" aria-label="菜单">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </nav>
+        <div id="searchBar" class="max-w-5xl mx-auto mt-8 hidden">
+            <div class="relative">
+                <span class="absolute left-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
+                <input type="text" id="searchInput" placeholder="搜索全站文章标题、内容、分类、标签..." class="w-full pl-10 pr-4 py-3 bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-0 font-body placeholder:text-outline-variant/60">
+            </div>
+            <div id="searchResults" class="hidden mt-4 bg-surface-container-lowest p-6 max-h-96 overflow-y-auto"></div>
+        </div>
+        <div id="mobileMenu" class="md:hidden mt-8 hidden">
+            <div class="flex flex-col gap-4">
+                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold py-2">首页</a>
+                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">分类</a>
+                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">关于</a>
+                <a href="admin.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">写文章</a>
+                <a href="manage.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">管理</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6">
+        <section class="mb-20">
+            <div class="mb-6 text-center">
+                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">
+                    思想的留白
+                </div>
+                <h1 class="font-headline text-5xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">
+                    在数字喧嚣中寻找思考的空间
+                </h1>
+                <p class="font-body text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                    这里是关于技术、设计与哲学的思考空间，记录探索过程中的点滴感悟。
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-24">
+            <div class="mb-8">
+                <h2 class="font-headline text-2xl text-on-surface">精选文章</h2>
+            </div>
+            <a href="post.html?id=1" class="block bg-surface-container-low p-8 md:p-12 hover:bg-surface-container-lowest transition-colors duration-500 group">
+                <div class="inline-block mb-6 px-4 py-1 bg-surface text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">
+                    技术思考
+                </div>
+                <h3 class="font-headline text-3xl md:text-4xl mb-6 leading-tight group-hover:translate-x-1 transition-transform duration-300">极简主义架构：构建可维护的前端系统</h3>
+                <p class="font-body text-lg text-on-surface-variant mb-8 leading-relaxed">
+                    在复杂的前端生态中，如何保持代码的简洁性和可维护性？本文探讨如何将极简主义哲学应用于架构设计，构建既强大又优雅的系统。
+                </p>
+                <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
+                    <span>2024年10月24日</span>
+                    <span>•</span>
+                    <span>15 分钟阅读</span>
+                </div>
+            </a>
+        </section>
+
+        <section class="mb-24">
+            <div class="mb-12 flex justify-between items-baseline">
+                <h2 class="font-headline text-2xl text-on-surface">最新文章</h2>
+                <a href="categories.html" class="font-label text-sm text-primary hover:text-on-surface transition-colors">查看全部 →</a>
+            </div>
+
+            <div class="space-y-12" id="articleList"></div>
+
+            <div class="mt-16 flex justify-center">
+                <button id="loadMoreBtn" class="px-8 py-4 bg-primary text-on-primary font-label text-sm tracking-widest hover:opacity-90 transition-opacity">
+                    加载更多文章
+                </button>
+            </div>
+        </section>
+
+        <section class="mb-24">
+            <div class="mb-12">
+                <h2 class="font-headline text-2xl text-on-surface mb-4">文章分类</h2>
+                <p class="font-body text-on-surface-variant">探索不同主题的内容，找到你感兴趣的方向</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="categories.html?cat=tech" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">技术思考</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">关于软件开发、架构设计和技术趋势的思考</p>
+                    <span class="font-label text-xs text-primary" data-cat-count="tech">— 篇文章</span>
+                </a>
+                <a href="categories.html?cat=design" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">设计艺术</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">UI/UX设计、设计系统、用户体验和美学探索</p>
+                    <span class="font-label text-xs text-primary" data-cat-count="design">— 篇文章</span>
+                </a>
+                <a href="categories.html?cat=philosophy" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">哲学随笔</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">关于生活、工作和数字时代的思考与感悟</p>
+                    <span class="font-label text-xs text-primary" data-cat-count="philosophy">— 篇文章</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full py-16 px-6 mt-16 bg-surface">
+        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60">
+            <div class="font-body text-xs tracking-tighter text-primary mb-8 md:mb-0">
+                © 2024 The Silent Curator. All rights reserved.
+            </div>
+            <div class="flex gap-8">
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">GitHub</a>
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">Twitter</a>
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">RSS</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+    (function() {
+        var stats = getCategoryStats();
+        var map = { tech: '技术思考', design: '设计系统', philosophy: '哲学思考' };
+        document.querySelectorAll('[data-cat-count]').forEach(function(el) {
+            var cat = el.dataset.catCount;
+            var label = map[cat] || cat;
+            el.textContent = (stats[label] || 0) + ' 篇文章';
+        });
+    })();
+    </script>
+</body>
+</html>

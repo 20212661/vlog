@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Archives | The Silent Curator</title>
+<!-- Material Symbols Link -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#ffffff",
+                      "outline": "#757c7d",
+                      "on-primary": "#faf7f6",
+                      "on-secondary-fixed": "#3f3f3f",
+                      "secondary": "#5f5f5f",
+                      "surface-tint": "#5f5e5e",
+                      "on-background": "#2d3435",
+                      "primary": "#5f5e5e",
+                      "inverse-on-surface": "#9c9d9d",
+                      "tertiary-dim": "#525353",
+                      "surface-container-high": "#e4e9ea",
+                      "error-container": "#fe8983",
+                      "surface-container-highest": "#dde4e5",
+                      "on-tertiary-container": "#5b5c5c",
+                      "tertiary-fixed": "#f4f3f3",
+                      "secondary-dim": "#535353",
+                      "on-primary-container": "#525251",
+                      "on-tertiary": "#faf9f8",
+                      "primary-dim": "#535252",
+                      "surface-dim": "#d4dbdd",
+                      "secondary-fixed-dim": "#d5d4d4",
+                      "on-surface-variant": "#5a6061",
+                      "on-error": "#fff7f6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#515252",
+                      "primary-container": "#e4e2e1",
+                      "on-tertiary-fixed-variant": "#656666",
+                      "secondary-container": "#e3e2e2",
+                      "error": "#9f403d",
+                      "secondary-fixed": "#e3e2e2",
+                      "primary-fixed": "#e4e2e1",
+                      "error-dim": "#4e0309",
+                      "surface-container-low": "#f2f4f4",
+                      "tertiary": "#5e5f5f",
+                      "on-secondary-fixed-variant": "#5b5b5b",
+                      "surface-bright": "#f9f9f9",
+                      "tertiary-container": "#f4f3f3",
+                      "on-error-container": "#752121",
+                      "surface": "#f9f9f9",
+                      "on-surface": "#2d3435",
+                      "background": "#f9f9f9",
+                      "outline-variant": "#adb3b4",
+                      "on-primary-fixed-variant": "#5c5b5b",
+                      "surface-container": "#ebeeef",
+                      "tertiary-fixed-dim": "#e6e5e5",
+                      "surface-variant": "#dde4e5",
+                      "on-primary-fixed": "#3f3f3f",
+                      "on-secondary": "#faf8f8",
+                      "primary-fixed-dim": "#d6d4d3",
+                      "inverse-surface": "#0c0f0f",
+                      "on-tertiary-fixed": "#494a4a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0px",
+                      "lg": "0px",
+                      "xl": "0px",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Noto Serif SC"],
+                      "body": ["Work Sans"],
+                      "label": ["Work Sans"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f9f9f9;
+            color: #2d3435;
+        }
+        h1, h2, h3 {
+            font-family: 'Noto Serif SC', serif;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar Component -->
+<nav class="bg-[#f9f9f9] dark:bg-[#1a1a1a] w-full top-0 px-8 py-12 z-50">
+<div class="flex justify-between items-baseline max-w-5xl mx-auto w-full">
+<div class="text-2xl font-bold font-['Noto_Serif_SC'] text-[#2d3435] dark:text-[#f9f9f9]">
+                The Silent Curator
+            </div>
+<div class="hidden md:flex gap-8 font-['Noto_Serif_SC'] uppercase tracking-widest text-sm">
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:text-[#2d3435] dark:hover:text-[#f9f9f9] transition-colors duration-300" href="#">Home</a>
+<a class="text-[#2d3435] dark:text-[#f9f9f9] font-bold border-b border-[#5f5e5e] transition-colors duration-300" href="#">Archives</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:text-[#2d3435] dark:hover:text-[#f9f9f9] transition-colors duration-300" href="#">About</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:text-[#2d3435] dark:hover:text-[#f9f9f9] transition-colors duration-300" href="#">Friends</a>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</div>
+</div>
+</nav>
+<main class="max-w-5xl mx-auto px-8 pt-12 pb-32">
+<!-- Hero Title -->
+<header class="mb-24">
+<h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tighter">Archives</h1>
+<p class="text-lg text-on-surface-variant max-w-xl font-light leading-relaxed">
+                A chronological mapping of observations, critiques, and quiet reflections. Organized by the rhythm of time and the weight of subject.
+            </p>
+</header>
+<!-- Categories Bento Grid -->
+<section class="mb-32">
+<h2 class="text-xs uppercase tracking-[0.3em] text-outline mb-12 font-semibold">Select by Theme</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 auto-rows-[180px] gap-6">
+<!-- Large Card -->
+<div class="md:col-span-2 md:row-span-2 bg-surface-container-low p-8 flex flex-col justify-end group cursor-pointer transition-all duration-500 hover:bg-primary-container">
+<span class="text-xs font-medium text-outline mb-2">01</span>
+<h3 class="text-3xl font-bold">Aesthetics</h3>
+<p class="mt-4 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">Exploring the visual language of the modern era.</p>
+</div>
+<!-- Small Card -->
+<div class="bg-surface-container-lowest p-8 flex flex-col justify-end group cursor-pointer transition-all duration-500 hover:bg-secondary-container">
+<span class="text-xs font-medium text-outline mb-2">02</span>
+<h3 class="text-xl font-bold">Philosophy</h3>
+</div>
+<!-- Image Card -->
+<div class="bg-primary text-on-primary p-8 flex flex-col justify-end group cursor-pointer relative overflow-hidden">
+<div class="absolute inset-0 opacity-20 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Scholarly study" class="w-full h-full object-cover" data-alt="Close-up of old leather-bound books in a dim library with soft natural light illuminating the paper textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTXDB0hMWhDTpGriLIIPKMasxiAgTaNiwj3Q0D2tmCkm9vqEXkVv-4y4gr3AgtP-cyauXlin5EAMPdMIakNKM_BpXS7KxL5klalKMM0xOTcuOOAtrezC2Ov3KcAC8sJrhzMMta4oh9_0NZCnKaMgkUppjrhM65054XjOUzxrc_TRzlWYQQY83mH3c87mDg8tr38CmM0Wlh_JQvCzRvq-6wZKT0Yp9BUHtUmSrCaMm-dpQR5Q_J5kpYMoBXXZPfcefpc1HKmcBrPew"/>
+</div>
+<span class="relative z-10 text-xs font-medium mb-2 opacity-80">03</span>
+<h3 class="relative z-10 text-xl font-bold">Literature</h3>
+</div>
+<!-- Wide Card -->
+<div class="md:col-span-2 bg-surface-container-low p-8 flex flex-col justify-end group cursor-pointer transition-all duration-500 hover:bg-surface-container-high">
+<span class="text-xs font-medium text-outline mb-2">04</span>
+<h3 class="text-2xl font-bold">Urban Quietude</h3>
+</div>
+</div>
+</section>
+<!-- Timeline Archives -->
+<section class="space-y-32">
+<!-- Year Block 2024 -->
+<div>
+<div class="flex items-baseline gap-8 mb-12">
+<h2 class="text-5xl font-black text-on-surface">2024</h2>
+<div class="flex-grow h-[1px] bg-outline-variant opacity-20"></div>
+</div>
+<div class="space-y-0">
+<!-- Entry -->
+<div class="group flex flex-col md:flex-row md:items-center py-8 cursor-pointer hover:bg-surface-container-low px-4 -mx-4 transition-colors">
+<span class="w-32 text-xs font-mono text-outline mb-2 md:mb-0">MAR 14</span>
+<h3 class="text-2xl font-medium tracking-tight group-hover:pl-4 transition-all duration-300">The Architecture of Silence in Modernism</h3>
+<span class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</span>
+</div>
+<!-- Entry -->
+<div class="group flex flex-col md:flex-row md:items-center py-8 cursor-pointer hover:bg-surface-container-low px-4 -mx-4 transition-colors">
+<span class="w-32 text-xs font-mono text-outline mb-2 md:mb-0">FEB 28</span>
+<h3 class="text-2xl font-medium tracking-tight group-hover:pl-4 transition-all duration-300">Notes on Scholastic Minimalism</h3>
+<span class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</span>
+</div>
+<!-- Entry -->
+<div class="group flex flex-col md:flex-row md:items-center py-8 cursor-pointer hover:bg-surface-container-low px-4 -mx-4 transition-colors">
+<span class="w-32 text-xs font-mono text-outline mb-2 md:mb-0">JAN 05</span>
+<h3 class="text-2xl font-medium tracking-tight group-hover:pl-4 transition-all duration-300">The Weight of Unread Books</h3>
+<span class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Year Block 2023 -->
+<div>
+<div class="flex items-baseline gap-8 mb-12">
+<h2 class="text-5xl font-black text-outline">2023</h2>
+<div class="flex-grow h-[1px] bg-outline-variant opacity-20"></div>
+</div>
+<div class="space-y-0">
+<div class="group flex flex-col md:flex-row md:items-center py-8 cursor-pointer hover:bg-surface-container-low px-4 -mx-4 transition-colors">
+<span class="w-32 text-xs font-mono text-outline mb-2 md:mb-0">DEC 12</span>
+<h3 class="text-2xl font-medium tracking-tight group-hover:pl-4 transition-all duration-300">Curation as a Radical Act</h3>
+<span class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</span>
+</div>
+<div class="group flex flex-col md:flex-row md:items-center py-8 cursor-pointer hover:bg-surface-container-low px-4 -mx-4 transition-colors">
+<span class="w-32 text-xs font-mono text-outline mb-2 md:mb-0">OCT 19</span>
+<h3 class="text-2xl font-medium tracking-tight group-hover:pl-4 transition-all duration-300">A Taxonomy of Shadows</h3>
+<span class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</span>
+</div>
+<div class="group flex flex-col md:flex-row md:items-center py-8 cursor-pointer hover:bg-surface-container-low px-4 -mx-4 transition-colors">
+<span class="w-32 text-xs font-mono text-outline mb-2 md:mb-0">AUG 30</span>
+<h3 class="text-2xl font-medium tracking-tight group-hover:pl-4 transition-all duration-300">Typography in the Wild</h3>
+<span class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscription Section (Scholarly/Minimalist) -->
+<section class="mt-48 pt-24 border-t border-outline-variant border-opacity-10">
+<div class="max-w-2xl">
+<h2 class="text-3xl font-bold mb-8">Maintain the connection.</h2>
+<p class="mb-12 font-light text-on-surface-variant">Occasional dispatches for the patient reader. No noise, just the curation.</p>
+<form class="flex gap-0 group">
+<input class="bg-transparent border-b border-outline-variant focus:border-primary border-t-0 border-x-0 w-full px-0 py-4 transition-colors duration-500 placeholder:text-outline outline-none" placeholder="Your electronic mail" type="email"/>
+<button class="bg-primary text-on-primary px-12 py-4 uppercase text-xs tracking-widest font-bold hover:bg-on-surface transition-colors duration-300" type="submit">
+                        Subscribe
+                    </button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-[#f9f9f9] dark:bg-[#1a1a1a] w-full py-16 px-8 mt-32 border-t border-surface-container">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60 font-['Work_Sans'] text-xs tracking-tighter">
+<div class="mb-8 md:mb-0">
+                © 2024 Editorial Scholasticism. All rights reserved.
+            </div>
+<div class="flex gap-12">
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:underline decoration-1 underline-offset-4 transition-all duration-200" href="#">Journal</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:underline decoration-1 underline-offset-4 transition-all duration-200" href="#">Contact</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:underline decoration-1 underline-offset-4 transition-all duration-200" href="#">RSS</a>
+</div>
+</div>
+</footer>
+</body></html>

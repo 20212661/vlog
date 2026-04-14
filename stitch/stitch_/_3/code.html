@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Silent Curator | Write</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#faf7f6",
+                      "surface-container-high": "#e4e9ea",
+                      "tertiary-dim": "#525353",
+                      "on-primary-fixed": "#3f3f3f",
+                      "outline": "#757c7d",
+                      "on-tertiary-container": "#5b5c5c",
+                      "on-secondary-fixed-variant": "#5b5b5b",
+                      "tertiary": "#5e5f5f",
+                      "on-surface": "#2d3435",
+                      "primary-dim": "#535252",
+                      "outline-variant": "#adb3b4",
+                      "on-secondary-fixed": "#3f3f3f",
+                      "surface-variant": "#dde4e5",
+                      "on-secondary": "#faf8f8",
+                      "on-error-container": "#752121",
+                      "on-tertiary-fixed": "#494a4a",
+                      "secondary-dim": "#535353",
+                      "surface-container-highest": "#dde4e5",
+                      "primary-fixed": "#e4e2e1",
+                      "on-tertiary-fixed-variant": "#656666",
+                      "secondary-container": "#e3e2e2",
+                      "on-surface-variant": "#5a6061",
+                      "primary-container": "#e4e2e1",
+                      "inverse-on-surface": "#9c9d9d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#525251",
+                      "on-background": "#2d3435",
+                      "surface-dim": "#d4dbdd",
+                      "secondary": "#5f5f5f",
+                      "surface-tint": "#5f5e5e",
+                      "on-tertiary": "#faf9f8",
+                      "tertiary-container": "#f4f3f3",
+                      "on-secondary-container": "#515252",
+                      "secondary-fixed-dim": "#d5d4d4",
+                      "inverse-primary": "#ffffff",
+                      "background": "#f9f9f9",
+                      "surface-container": "#ebeeef",
+                      "surface": "#f9f9f9",
+                      "surface-container-low": "#f2f4f4",
+                      "tertiary-fixed": "#f4f3f3",
+                      "on-primary-fixed-variant": "#5c5b5b",
+                      "tertiary-fixed-dim": "#e6e5e5",
+                      "error-container": "#fe8983",
+                      "primary-fixed-dim": "#d6d4d3",
+                      "on-error": "#fff7f6",
+                      "surface-bright": "#f9f9f9",
+                      "secondary-fixed": "#e3e2e2",
+                      "error": "#9f403d",
+                      "primary": "#5f5e5e",
+                      "inverse-surface": "#0c0f0f",
+                      "error-dim": "#4e0309"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0px",
+                      "lg": "0px",
+                      "xl": "0px",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Noto Serif"],
+                      "body": ["Work Sans"],
+                      "label": ["Work Sans"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Noto Serif', serif; }
+        .editor-container blockquote {
+            border-left: 2px solid #5f5e5e;
+            padding-left: 1.5rem;
+            font-style: italic;
+            color: #5a6061;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-[#f9f9f9] dark:bg-zinc-900 flex justify-between items-center w-full px-12 py-8 max-w-screen-2xl mx-auto top-0 sticky z-50">
+<div class="text-2xl font-serif font-bold text-[#2d3435] dark:text-zinc-100">
+            The Silent Curator
+        </div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-[#2d3435] dark:text-white font-bold border-b border-[#5f5e5e] font-serif text-lg tracking-tight transition-colors duration-300" href="#">Write</a>
+<a class="text-[#5f5e5e] dark:text-zinc-500 hover:text-[#2d3435] dark:hover:text-zinc-200 font-serif text-lg tracking-tight transition-colors duration-300" href="#">Manage Posts</a>
+<a class="text-[#5f5e5e] dark:text-zinc-500 hover:text-[#2d3435] dark:hover:text-zinc-200 font-serif text-lg tracking-tight transition-colors duration-300" href="#">Settings</a>
+<div class="text-[#5f5e5e] dark:text-zinc-400 cursor-pointer hover:text-[#2d3435] transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<main class="max-w-4xl mx-auto px-6 pt-16 pb-32">
+<!-- Editor Header -->
+<header class="mb-20">
+<div class="mb-4">
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant">New Manuscript</span>
+</div>
+<input class="w-full text-5xl md:text-6xl font-headline font-bold bg-transparent border-none focus:ring-0 placeholder:text-surface-variant px-0 transition-all" placeholder="Article Title" spellcheck="false" type="text"/>
+</header>
+<!-- Meta Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 mb-20">
+<!-- Left Column -->
+<div class="space-y-12">
+<div class="group">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-3">Category</label>
+<div class="relative">
+<select class="w-full appearance-none bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body transition-colors">
+<option>Essays</option>
+<option>Critiques</option>
+<option>Meditations</option>
+<option>Archives</option>
+</select>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="group">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-3">Author</label>
+<input class="w-full bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body transition-colors" type="text" value="The Curator"/>
+</div>
+<div class="group">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-3">Tags</label>
+<div class="flex items-center gap-4">
+<input class="flex-1 bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body transition-colors" placeholder="Add a tag..." type="text"/>
+<button class="bg-primary text-on-primary px-4 py-2 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity">Add</button>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="inline-flex items-center bg-surface-container-low px-3 py-1 text-xs text-on-surface-variant border border-outline-variant/10">Architecture <button class="ml-2 hover:text-error">×</button></span>
+<span class="inline-flex items-center bg-surface-container-low px-3 py-1 text-xs text-on-surface-variant border border-outline-variant/10">Philosophy <button class="ml-2 hover:text-error">×</button></span>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="space-y-12">
+<div class="group">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-3">Cover Image URL</label>
+<input class="w-full bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body transition-colors" placeholder="https://..." type="text"/>
+<div class="mt-4 aspect-video bg-surface-container-low overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 opacity-60" data-alt="abstract architectural shot with high contrast shadows and clean lines in a minimalist gallery setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlQ5ObHLv14VhBF28IuQxcTOm50wkJJBB-8I7pmp83s0BmQuivZ9qi5P5pLmU1JJYmfS6xPAUvoDMKCLssG-3kRBJziD3r5SkgQl6mvfC5FkEQXssrz5hPC8gesBrZ622oOTJLj2JKikJ_pEXVDiICo_z2PKWDLd9SC-9IdVSd3-6ZhS3o8CR6FvCj2HiQHijR2wC6hu_s4cL6XlF6AtLrwbKnIMkL2UxbIs7yMCzxGnrNXwisxKRnFFKQjpzfDnLu2AZ-snxv-VE"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant/50">Preview Canvas</span>
+</div>
+</div>
+</div>
+<div class="group">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-3">Summary</label>
+<textarea class="w-full bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body transition-colors resize-none" placeholder="A brief reflection on the piece..." rows="3"></textarea>
+</div>
+</div>
+</section>
+<!-- Rich Text Editor Toolbar -->
+<div class="sticky top-24 z-40 bg-surface/80 backdrop-blur-xl mb-8 flex flex-wrap items-center gap-1 border-y border-outline-variant/10 py-3 px-4">
+<button class="p-2 hover:bg-surface-container-high transition-colors" title="Bold"><span class="material-symbols-outlined" data-icon="format_bold">format_bold</span></button>
+<button class="p-2 hover:bg-surface-container-high transition-colors" title="Italic"><span class="material-symbols-outlined" data-icon="format_italic">format_italic</span></button>
+<div class="w-px h-6 bg-outline-variant/20 mx-2"></div>
+<button class="p-2 hover:bg-surface-container-high transition-colors font-headline font-bold text-sm">H2</button>
+<button class="p-2 hover:bg-surface-container-high transition-colors font-headline font-bold text-xs">H3</button>
+<div class="w-px h-6 bg-outline-variant/20 mx-2"></div>
+<button class="p-2 hover:bg-surface-container-high transition-colors" title="Quote"><span class="material-symbols-outlined" data-icon="format_quote">format_quote</span></button>
+<button class="p-2 hover:bg-surface-container-high transition-colors" title="List"><span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span></button>
+<div class="w-px h-6 bg-outline-variant/20 mx-2"></div>
+<button class="p-2 hover:bg-surface-container-high transition-colors" title="Link"><span class="material-symbols-outlined" data-icon="link">link</span></button>
+<button class="p-2 hover:bg-surface-container-high transition-colors" title="Image"><span class="material-symbols-outlined" data-icon="image">image</span></button>
+<div class="ml-auto flex items-center gap-4">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium">Auto-saved 2m ago</span>
+</div>
+</div>
+<!-- Body Editor Area -->
+<div class="editor-container">
+<div class="w-full min-h-[614px] outline-none text-lg md:text-xl font-body leading-relaxed text-on-surface space-y-8" contenteditable="true" placeholder="Begin your observation here...">
+<h2 class="text-3xl font-headline font-bold mt-12 mb-6">The Geometry of Silence</h2>
+<p>In the quietude of the early morning, the world presents itself not as a series of events, but as a collection of geometric truths. The way light divides a room is more than a physical phenomenon; it is a metaphysical statement on the nature of boundaries.</p>
+<blockquote class="my-10 italic">
+                    "True observation requires the suspension of the ego. To see the object for what it is, we must first forget what we call it."
+                </blockquote>
+<p>As we curate our own digital spaces, we often forget that the most powerful tool in our kit is not the brush, but the eraser. The empty space between two lines of text is where the reader breathes. It is the white wall of the gallery that allows the oil painting to speak.</p>
+</div>
+</div>
+<!-- Action Bar -->
+<footer class="mt-24 pt-12 border-t border-outline-variant/10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-12">
+<button class="text-xs uppercase tracking-widest font-label text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+                    Preview Manuscript
+                </button>
+<button class="text-xs uppercase tracking-widest font-label text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="history">history</span>
+                    Revision History
+                </button>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-xs uppercase tracking-widest font-label py-4 px-8 border border-outline-variant/30 hover:bg-surface-container-low transition-all">Save Draft</button>
+<button class="text-xs uppercase tracking-widest font-label py-4 px-10 bg-on-surface text-on-primary hover:opacity-90 transition-all">Publish</button>
+</div>
+</footer>
+</main>
+<!-- Site Footer -->
+<footer class="bg-[#f9f9f9] dark:bg-zinc-900 border-t border-black/5 flex flex-col md:flex-row justify-between items-center w-full px-12 py-12">
+<div class="text-lg font-serif italic text-[#2d3435] mb-4 md:mb-0">The Silent Curator</div>
+<div class="flex gap-8 mb-4 md:mb-0">
+<a class="font-sans text-xs uppercase tracking-widest text-[#5f5e5e] hover:text-[#2d3435] underline underline-offset-4 transition-all duration-500" href="#">Archives</a>
+<a class="font-sans text-xs uppercase tracking-widest text-[#5f5e5e] hover:text-[#2d3435] underline underline-offset-4 transition-all duration-500" href="#">Colophon</a>
+<a class="font-sans text-xs uppercase tracking-widest text-[#5f5e5e] hover:text-[#2d3435] underline underline-offset-4 transition-all duration-500" href="#">Privacy</a>
+</div>
+<div class="font-sans text-xs uppercase tracking-widest text-[#5f5e5e]">© 2024 The Silent Curator. All rights reserved.</div>
+</footer>
+</body></html>

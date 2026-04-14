@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑器 - The Silent Curator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/output.css">
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        body { font-family: 'Work Sans', sans-serif; overflow: hidden; }
+        h1, h2, h3, .font-serif { font-family: 'Noto Serif SC', serif; }
+        .scholar-ink-preview { font-family: 'Noto Serif SC', serif; line-height: 1.8; color: #2d3435; }
+        .scholar-ink-preview blockquote { border-left: 2px solid #5f5e5e; padding-left: 1.5rem; margin: 2.5rem 0; font-style: italic; color: #5a6061; }
+        .scholar-ink-preview h2 { font-size: 1.875rem; line-height: 2.25rem; margin-top: 3rem; margin-bottom: 1.5rem; font-weight: 700; }
+        .scholar-ink-preview h3 { font-size: 1.5rem; line-height: 2rem; margin-top: 2rem; margin-bottom: 1rem; font-weight: 700; }
+        .scholar-ink-preview p { margin-bottom: 1.5rem; line-height: 1.8; opacity: 0.9; }
+        .scholar-ink-preview ul { margin-bottom: 1.5rem; padding-left: 1.5rem; list-style: disc; }
+        .scholar-ink-preview li { margin-bottom: 0.5rem; }
+        .scholar-ink-preview strong { font-weight: 600; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dde4e5; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #adb3b4; }
+        .divider-handle { width: 4px; cursor: col-resize; background: transparent; transition: background 0.2s; flex-shrink: 0; }
+        .divider-handle:hover, .divider-handle.active { background: #5f5e5e; }
+        .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); padding: 1rem 2rem; background: #5f5e5e; color: #faf7f6; font-size: 0.875rem; letter-spacing: 0.05em; z-index: 100; opacity: 0; transition: opacity 0.3s; }
+        .toast.show { opacity: 1; }
+
+        /* Line Gutter */
+        .line-gutter {
+            width: 52px;
+            flex-shrink: 0;
+            padding: 0;
+            overflow-y: auto;
+            background: var(--color-surface-container-lowest, #ffffff);
+            border-right: 1px solid var(--color-outline-variant, #adb3b4);
+            border-right-width: 1px;
+            border-right-color: rgba(173,179,180,0.15);
+            user-select: none;
+        }
+        .line-gutter-header {
+            padding: 16px 6px 8px;
+            font-size: 9px;
+            font-family: 'Work Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-on-surface-variant, #5a6061);
+            opacity: 0.5;
+            text-align: center;
+        }
+        .line-num {
+            display: block;
+            width: 100%;
+            padding: 0 8px 0 0;
+            text-align: right;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 11px;
+            line-height: 20px;
+            color: var(--color-outline-variant, #adb3b4);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .line-num:hover {
+            color: var(--color-on-surface, #2d3435);
+            background: var(--color-surface-container-low, #f2f4f4);
+        }
+        .line-num-h2 {
+            font-weight: 600;
+            color: var(--color-primary, #5f5e5e);
+        }
+        .line-num-h3 {
+            font-weight: 500;
+            color: var(--color-on-surface-variant, #5a6061);
+        }
+
+        @media (max-width: 768px) {
+            .split-pane { flex-direction: column !important; }
+            .split-pane > section { width: 100% !important; height: 50% !important; }
+            .divider-handle { display: none; }
+            .line-gutter { display: none; }
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container bg-surface text-on-surface flex flex-col h-screen">
+    <!-- TopNavBar -->
+    <nav class="bg-surface border-b border-outline-variant/10 flex justify-between items-center w-full px-8 md:px-12 py-5 z-50 flex-shrink-0">
+        <div class="text-xl md:text-2xl font-serif font-bold text-on-surface">The Silent Curator</div>
+        <div class="flex items-center gap-4 md:gap-10">
+            <div class="theme-toggle-container"></div>
+            <a href="index.html" class="text-on-surface font-bold border-b border-primary font-serif text-sm md:text-lg tracking-tight">写文章</a>
+            <a href="manage.html" class="text-on-surface-variant hover:text-on-surface font-serif text-sm md:text-lg tracking-tight transition-colors duration-300">管理文章</a>
+            <a href="index.html" class="text-on-surface-variant hover:text-on-surface font-serif text-sm md:text-lg tracking-tight transition-colors duration-300">← 博客</a>
+        </div>
+    </nav>
+
+    <!-- Split Pane Editor -->
+    <main class="split-pane flex-1 flex overflow-hidden">
+        <!-- Left Pane: Editor -->
+        <section id="editorPane" class="flex flex-col border-r border-outline-variant/10 bg-surface-container-lowest" style="width:50%">
+            <!-- Editor Toolbar -->
+            <div class="flex items-center justify-between px-6 py-3 border-b border-outline-variant/10 flex-shrink-0">
+                <div class="flex items-center gap-1">
+                    <button onclick="insertFormat('strong','/strong')" class="p-2 hover:bg-surface-container-low transition-colors" title="加粗"><span class="material-symbols-outlined text-xl">format_bold</span></button>
+                    <button onclick="insertFormat('em','/em')" class="p-2 hover:bg-surface-container-low transition-colors" title="斜体"><span class="material-symbols-outlined text-xl">format_italic</span></button>
+                    <div class="w-px h-4 bg-outline-variant/20 mx-1"></div>
+                    <button onclick="insertFormat('h2','/h2')" class="p-2 hover:bg-surface-container-low transition-colors font-headline font-bold text-sm">H2</button>
+                    <button onclick="insertFormat('h3','/h3')" class="p-2 hover:bg-surface-container-low transition-colors font-headline font-bold text-xs">H3</button>
+                    <div class="w-px h-4 bg-outline-variant/20 mx-1"></div>
+                    <button onclick="insertFormat('blockquote','/blockquote')" class="p-2 hover:bg-surface-container-low transition-colors" title="引用"><span class="material-symbols-outlined text-xl">format_quote</span></button>
+                    <button onclick="insertFormat('ul','/ul')" class="p-2 hover:bg-surface-container-low transition-colors" title="列表"><span class="material-symbols-outlined text-xl">format_list_bulleted</span></button>
+                </div>
+                <div id="autoSaveStatus" class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-medium">实时预览</div>
+            </div>
+
+            <!-- Editor Content -->
+            <div class="flex-1 overflow-y-auto p-6 md:p-10 space-y-6 custom-scrollbar">
+                <input type="hidden" id="editId" value="">
+
+                <!-- Title -->
+                <div>
+                    <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant block mb-3" id="editorLabel">新文章</span>
+                    <input type="text" id="titleInput" placeholder="文章标题..." class="w-full text-3xl md:text-4xl font-headline font-bold bg-transparent border-none focus:ring-0 placeholder:text-surface-variant px-0 text-on-surface">
+                </div>
+
+                <!-- Meta Grid -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-2">分类</label>
+                        <select id="categoryInput" class="w-full appearance-none bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body text-sm text-on-surface">
+                            <option value="技术思考">技术思考</option>
+                            <option value="设计系统">设计系统</option>
+                            <option value="哲学思考">哲学思考</option>
+                            <option value="前端开发">前端开发</option>
+                            <option value="生活随笔">生活随笔</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-2">作者</label>
+                        <input type="text" id="authorInput" value="陈默" class="w-full bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body text-sm text-on-surface">
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div>
+                    <label class="block text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-2">标签</label>
+                    <div class="flex flex-wrap gap-2 mb-2" id="tagContainer"></div>
+                    <div class="flex gap-2">
+                        <input type="text" id="tagInput" placeholder="输入标签后按回车..." class="flex-1 bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body text-sm text-on-surface placeholder:text-outline-variant/40">
+                        <button onclick="addTag()" class="text-[10px] uppercase tracking-widest bg-surface-container-low px-3 py-1 hover:bg-surface-container-high transition-colors text-on-surface-variant">添加</button>
+                    </div>
+                </div>
+
+                <!-- Cover Image -->
+                <div>
+                    <label class="block text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-2">封面图片 URL（可选）</label>
+                    <input type="text" id="imageInput" placeholder="https://..." class="w-full bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body text-sm text-on-surface placeholder:text-outline-variant/40">
+                </div>
+
+                <!-- Excerpt -->
+                <div>
+                    <label class="block text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-2">摘要</label>
+                    <textarea id="excerptInput" placeholder="简短的文章摘要..." class="w-full bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body text-sm text-on-surface placeholder:text-outline-variant/40 resize-none" rows="2"></textarea>
+                </div>
+
+                <!-- Content Editor -->
+                <div>
+                    <label class="block text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-3">正文内容</label>
+                    <textarea id="contentInput" placeholder="在这里写文章正文...&#10;&#10;支持 HTML：<h2>标题</h2> <p>段落</p> <blockquote>引用</blockquote> <strong>加粗</strong>" class="w-full font-mono text-sm leading-relaxed text-on-surface-variant bg-transparent resize-none p-0 border-none focus:ring-0" style="min-height:500px"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider Handle -->
+        <div class="divider-handle" id="dividerHandle"></div>
+
+        <!-- Right Pane: Live Preview -->
+        <section id="previewPane" class="bg-surface flex" style="width:50%">
+            <div id="lineGutter" class="line-gutter custom-scrollbar">
+                <div class="line-gutter-header">行号</div>
+            </div>
+            <div id="previewScroll" class="flex-1 overflow-y-auto custom-scrollbar">
+                <div class="max-w-2xl mx-auto py-16 md:py-24 px-8 md:px-12">
+                    <!-- Preview Header -->
+                    <div class="flex justify-between items-center mb-8">
+                        <span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60">实时预览</span>
+                        <div id="pretextStats" class="font-label text-xs text-on-surface-variant opacity-60"></div>
+                    </div>
+                    <!-- Preview Content -->
+                    <div id="previewArea" class="scholar-ink-preview">
+                        <div class="text-center py-24 text-on-surface-variant opacity-30">
+                            <span class="material-symbols-outlined text-6xl">edit_note</span>
+                            <p class="mt-4 text-sm">在左侧编辑器中输入内容</p>
+                            <p class="text-xs mt-1">预览将自动更新</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Action Bar -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/10 px-8 md:px-12 py-3 flex items-center justify-between z-50 flex-shrink-0">
+        <div class="flex items-center gap-6">
+            <button onclick="resetForm()" class="text-[10px] uppercase tracking-widest font-label text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-lg">restart_alt</span>
+                清空
+            </button>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="saveDraft()" class="text-[10px] uppercase tracking-widest font-label py-3 px-6 border border-outline-variant/30 hover:bg-surface-container-low transition-all text-on-surface-variant">保存草稿</button>
+            <button onclick="savePost()" class="text-[10px] uppercase tracking-widest font-label py-3 px-8 bg-on-surface text-on-primary hover:opacity-90 transition-all">发布文章</button>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="js/pretext-layout.js"></script>
+    <script>
+    var currentTags = [];
+
+    // ===== Data Layer =====
+    function getUserPosts() {
+        try { return JSON.parse(localStorage.getItem('userBlogPosts') || '[]'); }
+        catch(e) { return []; }
+    }
+    function saveUserPosts(posts) {
+        localStorage.setItem('userBlogPosts', JSON.stringify(posts));
+    }
+
+    // ===== Tag Management =====
+    function addTag() {
+        var input = document.getElementById('tagInput');
+        var tag = input.value.trim();
+        if (tag && currentTags.indexOf(tag) === -1) {
+            currentTags.push(tag);
+            renderTags();
+        }
+        input.value = '';
+        input.focus();
+    }
+    function removeTag(tag) {
+        currentTags = currentTags.filter(function(t) { return t !== tag; });
+        renderTags();
+    }
+    function renderTags() {
+        var container = document.getElementById('tagContainer');
+        container.innerHTML = '';
+        currentTags.forEach(function(tag) {
+            container.innerHTML += '<span class="inline-flex items-center bg-surface-container-low px-3 py-1 text-xs text-on-surface-variant border border-outline-variant/10">' + escapeHTML(tag) + ' <button class="ml-2 hover:text-error" onclick="removeTag(\'' + tag + '\')">×</button></span>';
+        });
+    }
+    document.getElementById('tagInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); addTag(); }
+    });
+
+    // ===== Format Toolbar =====
+    function insertFormat(open, close) {
+        var textarea = document.getElementById('contentInput');
+        var start = textarea.selectionStart;
+        var end = textarea.selectionEnd;
+        var selected = textarea.value.substring(start, end);
+        var oTag = open === 'ul' ? '<ul class="space-y-2 mb-8 pl-6 list-disc"><li>' : '<' + open + '>';
+        var cTag = open === 'ul' ? '</li></ul>' : '</' + close + '>';
+        var replacement = oTag + (selected || '在此输入内容') + cTag;
+        textarea.value = textarea.value.substring(0, start) + replacement + textarea.value.substring(end);
+        textarea.focus();
+        textarea.setSelectionRange(start + oTag.length, start + oTag.length + (selected || '在此输入内容').length);
+        triggerLivePreview();
+    }
+
+    // ===== Live Preview =====
+    var livePreviewTimer = null;
+    function initLivePreview() {
+        var inputs = ['titleInput', 'contentInput', 'categoryInput', 'authorInput', 'excerptInput'];
+        inputs.forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function() {
+                clearTimeout(livePreviewTimer);
+                livePreviewTimer = setTimeout(updateLivePreview, 120);
+            });
+            el.addEventListener('change', function() {
+                clearTimeout(livePreviewTimer);
+                updateLivePreview();
+            });
+        });
+    }
+
+    function triggerLivePreview() {
+        clearTimeout(livePreviewTimer);
+        livePreviewTimer = setTimeout(updateLivePreview, 120);
+    }
+
+    function updateLivePreview() {
+        var area = document.getElementById('previewArea');
+        var title = document.getElementById('titleInput').value.trim();
+        var content = document.getElementById('contentInput').value.trim();
+
+        if (!content && !title) {
+            area.innerHTML = '<div class="text-center py-24 text-on-surface-variant opacity-30"><span class="material-symbols-outlined text-6xl">edit_note</span><p class="mt-4 text-sm">在左侧编辑器中输入内容</p><p class="text-xs mt-1">预览将自动更新</p></div>';
+            document.getElementById('pretextStats').textContent = '';
+            updateLineGutter(null);
+            return;
+        }
+
+        var postData = {
+            title: title || '未命名文章',
+            category: document.getElementById('categoryInput').value,
+            author: document.getElementById('authorInput').value || '陈默',
+            content: content
+        };
+
+        var measured;
+        try {
+            measured = PretextLayout.renderPreview(area, postData, 580);
+        } catch(e) {
+            // Fallback
+            area.innerHTML =
+                '<div class="text-[10px] uppercase tracking-[0.2em] text-outline mb-6">' + escapeHTML(postData.category) + '</div>' +
+                '<h1 class="text-4xl md:text-5xl font-bold leading-tight mb-8">' + escapeHTML(postData.title) + '</h1>' +
+                '<div class="flex items-center gap-4 border-y border-outline-variant/10 py-6 mb-12 text-xs uppercase tracking-widest font-label text-on-surface-variant">' +
+                    '<span>' + escapeHTML(postData.author) + '</span><span>•</span>' +
+                    '<span>' + new Date().toLocaleDateString('zh-CN') + '</span>' +
+                '</div>' +
+                '<div class="scholar-ink-preview">' + (content || '') + '</div>';
+        }
+
+        // Update stats
+        var statsEl = document.getElementById('pretextStats');
+        if (measured && statsEl) {
+            var totalLines = 0;
+            measured.segments.forEach(function(s) { totalLines += s.lineCount; });
+            statsEl.textContent = Math.round(measured.totalHeight) + 'px · ' + measured.segments.length + ' 段 · ' + totalLines + ' 行';
+        }
+
+        // Auto-save indicator
+        document.getElementById('autoSaveStatus').textContent = '已更新';
+        setTimeout(function() {
+            document.getElementById('autoSaveStatus').textContent = '实时预览';
+        }, 1500);
+
+        // Update line gutter
+        updateLineGutter(measured);
+    }
+
+    // ===== Line Gutter =====
+    function updateLineGutter(measured) {
+        var gutter = document.getElementById('lineGutter');
+        if (!gutter) return;
+
+        // Clear existing line numbers (keep header)
+        var header = gutter.querySelector('.line-gutter-header');
+        gutter.innerHTML = '';
+        if (header) gutter.appendChild(header);
+        else {
+            var h = document.createElement('div');
+            h.className = 'line-gutter-header';
+            h.textContent = '行号';
+            gutter.appendChild(h);
+        }
+
+        if (!measured || !measured.segments || measured.segments.length === 0) return;
+
+        var scrollEl = document.getElementById('previewScroll');
+        var previewArea = document.getElementById('previewArea');
+        if (!scrollEl || !previewArea) return;
+
+        var bodyEl = previewArea.querySelector('.article-body');
+        if (!bodyEl) return;
+
+        var blocks = bodyEl.querySelectorAll('p, h2, h3, blockquote, ul');
+        var lineNum = 1;
+        var segIdx = 0;
+
+        blocks.forEach(function(block) {
+            var seg = measured.segments[segIdx];
+            if (!seg) return;
+            segIdx++;
+
+            var lineCount = seg.lineCount || 1;
+            var segHeight = seg.height || 28;
+            var perLineH = segHeight / lineCount;
+
+            // Get block position relative to scroll container
+            var blockRect = block.getBoundingClientRect();
+            var scrollRect = scrollEl.getBoundingClientRect();
+            var baseY = blockRect.top - scrollRect.top + scrollEl.scrollTop;
+
+            for (var i = 0; i < lineCount; i++) {
+                var y = baseY + i * perLineH;
+                var btn = document.createElement('button');
+                btn.textContent = lineNum;
+                var cls = 'line-num';
+                if (seg.type === 'headline') cls += ' line-num-h2';
+                else if (seg.type === 'subheading') cls += ' line-num-h3';
+                btn.className = cls;
+                btn.dataset.scrollY = String(Math.round(y));
+                btn.addEventListener('click', function() {
+                    scrollEl.scrollTop = parseInt(this.dataset.scrollY, 10) - 20;
+                });
+                gutter.appendChild(btn);
+                lineNum++;
+            }
+        });
+    }
+
+    // ===== Auto-save Draft =====
+    var autoSaveTimer = null;
+
+    function autoSaveDraft() {
+        var title = document.getElementById('titleInput').value.trim();
+        var content = document.getElementById('contentInput').value.trim();
+        var editId = document.getElementById('editId').value;
+        if (!title && !content) return;
+
+        var draft = {
+            editId: editId,
+            title: title,
+            category: document.getElementById('categoryInput').value,
+            author: document.getElementById('authorInput').value,
+            image: document.getElementById('imageInput').value,
+            excerpt: document.getElementById('excerptInput').value,
+            content: content,
+            tags: currentTags.slice()
+        };
+
+        try {
+            localStorage.setItem('draftPost', JSON.stringify(draft));
+            document.getElementById('autoSaveStatus').textContent = '已自动保存';
+            setTimeout(function() {
+                document.getElementById('autoSaveStatus').textContent = '实时预览';
+            }, 2000);
+        } catch(e) {}
+    }
+
+    function restoreDraft() {
+        try {
+            var raw = localStorage.getItem('draftPost');
+            if (!raw) return;
+            var draft = JSON.parse(raw);
+            if (!draft) return;
+
+            // Don't prompt if form already has content (e.g. from edit URL)
+            var currentTitle = document.getElementById('titleInput').value.trim();
+            var currentContent = document.getElementById('contentInput').value.trim();
+            if (currentTitle || currentContent) return;
+
+            var hasContent = draft.title || draft.content;
+            if (!hasContent) return;
+
+            if (!confirm('检测到未保存的草稿，是否恢复？')) {
+                localStorage.removeItem('draftPost');
+                return;
+            }
+
+            if (draft.editId) document.getElementById('editId').value = draft.editId;
+            document.getElementById('titleInput').value = draft.title || '';
+            document.getElementById('categoryInput').value = draft.category || '技术思考';
+            document.getElementById('authorInput').value = draft.author || '陈默';
+            document.getElementById('imageInput').value = draft.image || '';
+            document.getElementById('excerptInput').value = draft.excerpt || '';
+            document.getElementById('contentInput').value = draft.content || '';
+            currentTags = draft.tags || [];
+            renderTags();
+            updateLivePreview();
+        } catch(e) {}
+    }
+
+    function clearDraft() {
+        localStorage.removeItem('draftPost');
+    }
+
+    // ===== Save / Publish =====
+    function saveDraft() {
+        var post = collectPostData();
+        if (!post.title) { showToast('请输入文章标题'); return; }
+        post.draft = true;
+        persistPost(post);
+        clearDraft();
+        showToast('草稿已保存');
+    }
+
+    function savePost() {
+        var editId = document.getElementById('editId').value;
+        var title = document.getElementById('titleInput').value.trim();
+        var content = document.getElementById('contentInput').value.trim();
+        if (!title) { showToast('请输入文章标题'); return; }
+        if (!content) { showToast('请输入文章内容'); return; }
+
+        var post = collectPostData();
+        post.draft = false;
+        persistPost(post);
+        clearDraft();
+        showToast(editId ? '文章已更新！' : '文章已发布！');
+        resetForm();
+    }
+
+    function collectPostData() {
+        var editId = document.getElementById('editId').value;
+        var title = document.getElementById('titleInput').value.trim();
+        var content = document.getElementById('contentInput').value.trim();
+        var excerpt = document.getElementById('excerptInput').value.trim();
+        if (!excerpt) { excerpt = content.replace(/<[^>]*>/g, '').substring(0, 100) + '...'; }
+        var now = new Date();
+        var dateStr = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+        var charCount = content.replace(/<[^>]*>/g, '').length;
+        return {
+            id: editId || Date.now().toString(),
+            title: title,
+            category: document.getElementById('categoryInput').value,
+            tags: currentTags.length ? currentTags : [document.getElementById('categoryInput').value],
+            date: dateStr,
+            readTime: Math.max(1, Math.round(charCount / 500)) + ' 分钟阅读',
+            author: document.getElementById('authorInput').value.trim() || '陈默',
+            image: document.getElementById('imageInput').value.trim() || 'https://picsum.photos/seed/' + Date.now() + '/1600/900',
+            excerpt: excerpt,
+            content: content
+        };
+    }
+
+    function persistPost(post) {
+        var userPosts = getUserPosts();
+        var existingIdx = userPosts.findIndex(function(p) { return p.id === post.id; });
+        if (existingIdx !== -1) {
+            userPosts[existingIdx] = post;
+        } else {
+            userPosts.unshift(post);
+        }
+        saveUserPosts(userPosts);
+    }
+
+    // ===== Reset =====
+    function resetForm() {
+        document.getElementById('editId').value = '';
+        document.getElementById('titleInput').value = '';
+        document.getElementById('categoryInput').value = '技术思考';
+        document.getElementById('authorInput').value = '陈默';
+        document.getElementById('imageInput').value = '';
+        document.getElementById('excerptInput').value = '';
+        document.getElementById('contentInput').value = '';
+        currentTags = [];
+        renderTags();
+        updateLivePreview();
+    }
+
+    // ===== Edit from URL params =====
+    function loadPostForEdit() {
+        var params = new URLSearchParams(window.location.search);
+        var editId = params.get('edit');
+        if (!editId) return;
+        var userPosts = getUserPosts();
+        var post = userPosts.find(function(p) { return p.id === editId; });
+        if (!post) return;
+        document.getElementById('editId').value = post.id;
+        document.getElementById('titleInput').value = post.title;
+        document.getElementById('categoryInput').value = post.category;
+        document.getElementById('authorInput').value = post.author;
+        document.getElementById('imageInput').value = post.image || '';
+        document.getElementById('excerptInput').value = post.excerpt || '';
+        document.getElementById('contentInput').value = post.content || '';
+        document.getElementById('editorLabel').textContent = '编辑文章';
+        currentTags = post.tags ? post.tags.slice() : [];
+        renderTags();
+        updateLivePreview();
+    }
+
+    // ===== Divider Resize =====
+    function initDivider() {
+        var handle = document.getElementById('dividerHandle');
+        var leftPane = document.getElementById('editorPane');
+        var rightPane = document.getElementById('previewPane');
+        var isResizing = false;
+
+        handle.addEventListener('mousedown', function(e) {
+            isResizing = true;
+            handle.classList.add('active');
+            document.body.style.cursor = 'col-resize';
+            document.body.style.userSelect = 'none';
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (!isResizing) return;
+            var container = leftPane.parentElement;
+            var rect = container.getBoundingClientRect();
+            var percent = ((e.clientX - rect.left) / rect.width) * 100;
+            percent = Math.max(25, Math.min(75, percent));
+            leftPane.style.width = percent + '%';
+            rightPane.style.width = (100 - percent) + '%';
+        });
+
+        document.addEventListener('mouseup', function() {
+            if (!isResizing) return;
+            isResizing = false;
+            handle.classList.remove('active');
+            document.body.style.cursor = '';
+            document.body.style.userSelect = '';
+        });
+    }
+
+    // ===== Utilities =====
+    function escapeHTML(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    function showToast(msg) {
+        var toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function() { toast.classList.remove('show'); }, 3000);
+    }
+
+    // ===== Init =====
+    document.addEventListener('DOMContentLoaded', function() {
+        initLivePreview();
+        initDivider();
+        restoreDraft();
+        loadPostForEdit();
+
+        // Auto-save every 30 seconds
+        autoSaveTimer = setInterval(autoSaveDraft, 30000);
+    });
+    </script>
+</body>
+</html>

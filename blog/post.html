@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 - The Silent Curator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/output.css">
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+    <header class="w-full top-0 px-6 py-10 bg-surface sticky z-50 backdrop-blur-md bg-surface/90">
+        <nav class="flex justify-between items-baseline max-w-5xl mx-auto w-full">
+            <a href="index.html" class="text-2xl font-bold font-headline text-on-surface">The Silent Curator</a>
+            <div class="hidden md:flex gap-8 items-center">
+                <div class="theme-toggle-container"></div>
+                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">首页</a>
+                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">分类</a>
+                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">关于</a>
+                <a href="admin.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">写文章</a>
+                <button id="searchToggle" class="p-2 hover:bg-surface-container-low transition-colors" aria-label="搜索">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+            </div>
+            <button id="mobileMenuToggle" class="md:hidden p-2" aria-label="菜单">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </nav>
+        <div id="searchBar" class="max-w-5xl mx-auto mt-8 hidden">
+            <div class="relative">
+                <span class="absolute left-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
+                <input type="text" id="searchInput" placeholder="搜索全站文章..." class="w-full pl-10 pr-4 py-3 bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-0 font-body placeholder:text-outline-variant/60">
+            </div>
+            <div id="searchResults" class="hidden mt-4 bg-surface-container-lowest p-6 max-h-96 overflow-y-auto"></div>
+        </div>
+        <div id="mobileMenu" class="md:hidden mt-8 hidden">
+            <div class="flex flex-col gap-4">
+                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">首页</a>
+                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">分类</a>
+                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">关于</a>
+                <a href="admin.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">写文章</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6" id="postContent">
+        <article class="flex flex-col items-center mb-20">
+            <header class="w-full mb-16 text-center">
+                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase" data-field="category">
+                    加载中...
+                </div>
+                <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto" data-field="title">
+                    &nbsp;
+                </h1>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
+                    <span class="font-medium text-on-surface" data-field="author"></span>
+                    <span class="hidden md:inline">•</span>
+                    <span data-field="date"></span>
+                    <span class="hidden md:inline">•</span>
+                    <span data-field="readTime"></span>
+                </div>
+            </header>
+
+            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
+                <img alt="文章封面" class="w-full h-full object-cover grayscale" data-field="image" src="">
+            </div>
+
+            <section class="article-measure mx-auto prose prose-neutral">
+                <div data-field="body">正在加载文章内容...</div>
+            </section>
+
+            <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
+                <div class="flex flex-wrap gap-4" data-field="tags">
+                </div>
+            </footer>
+        </article>
+
+        <section class="mb-24">
+            <h4 class="font-headline text-2xl mb-12">相关文章</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="relatedPosts">
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full py-16 px-6 mt-16 bg-surface">
+        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60">
+            <div class="font-body text-xs tracking-tighter text-primary mb-8 md:mb-0">
+                © 2024 The Silent Curator. All rights reserved.
+            </div>
+            <div class="flex gap-8">
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">GitHub</a>
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">Twitter</a>
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">RSS</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

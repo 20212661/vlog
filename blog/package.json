@@ -1,0 +1,39 @@
+{
+  "name": "blog",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --minify",
+    "dev:css": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch",
+    "build:pretext": "npx esbuild src/pretext-layout.js --bundle --format=iife --global-name=PretextLayout --outfile=js/pretext-layout.js",
+    "build": "npm run build:css && npm run build:pretext"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.2.2"
+  },
+  "main": "data.js",
+  "dependencies": {
+    "@chenglou/pretext": "^0.0.5",
+    "detect-libc": "^2.1.2",
+    "enhanced-resolve": "^5.20.1",
+    "graceful-fs": "^4.2.11",
+    "is-extglob": "^2.1.1",
+    "is-glob": "^4.0.3",
+    "jiti": "^2.6.1",
+    "lightningcss": "^1.32.0",
+    "lightningcss-win32-x64-msvc": "^1.32.0",
+    "magic-string": "^0.30.21",
+    "mri": "^1.2.0",
+    "node-addon-api": "^7.1.1",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.4",
+    "source-map-js": "^1.2.1",
+    "tapable": "^2.3.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

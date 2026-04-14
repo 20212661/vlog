@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#ffffff",
+                    "outline": "#757c7d",
+                    "on-primary": "#faf7f6",
+                    "on-secondary-fixed": "#3f3f3f",
+                    "secondary": "#5f5f5f",
+                    "surface-tint": "#5f5e5e",
+                    "on-background": "#2d3435",
+                    "primary": "#5f5e5e",
+                    "inverse-on-surface": "#9c9d9d",
+                    "tertiary-dim": "#525353",
+                    "surface-container-high": "#e4e9ea",
+                    "error-container": "#fe8983",
+                    "surface-container-highest": "#dde4e5",
+                    "on-tertiary-container": "#5b5c5c",
+                    "tertiary-fixed": "#f4f3f3",
+                    "secondary-dim": "#535353",
+                    "on-primary-container": "#525251",
+                    "on-tertiary": "#faf9f8",
+                    "primary-dim": "#535252",
+                    "surface-dim": "#d4dbdd",
+                    "secondary-fixed-dim": "#d5d4d4",
+                    "on-surface-variant": "#5a6061",
+                    "on-error": "#fff7f6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#515252",
+                    "primary-container": "#e4e2e1",
+                    "on-tertiary-fixed-variant": "#656666",
+                    "secondary-container": "#e3e2e2",
+                    "error": "#9f403d",
+                    "secondary-fixed": "#e3e2e2",
+                    "primary-fixed": "#e4e2e1",
+                    "error-dim": "#4e0309",
+                    "surface-container-low": "#f2f4f4",
+                    "tertiary": "#5e5f5f",
+                    "on-secondary-fixed-variant": "#5b5b5b",
+                    "surface-bright": "#f9f9f9",
+                    "tertiary-container": "#f4f3f3",
+                    "on-error-container": "#752121",
+                    "surface": "#f9f9f9",
+                    "on-surface": "#2d3435",
+                    "background": "#f9f9f9",
+                    "outline-variant": "#adb3b4",
+                    "on-primary-fixed-variant": "#5c5b5b",
+                    "surface-container": "#ebeeef",
+                    "tertiary-fixed-dim": "#e6e5e5",
+                    "surface-variant": "#dde4e5",
+                    "on-primary-fixed": "#3f3f3f",
+                    "on-secondary": "#faf8f8",
+                    "primary-fixed-dim": "#d6d4d3",
+                    "inverse-surface": "#0c0f0f",
+                    "on-tertiary-fixed": "#494a4a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Noto Serif SC", "serif"],
+                    "body": ["Work Sans", "sans-serif"],
+                    "label": ["Work Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface selection:bg-primary-container">
+<!-- TopNavBar -->
+<nav class="w-full top-0 px-8 py-12 bg-[#f9f9f9] dark:bg-[#1a1a1a]">
+<div class="flex justify-between items-baseline max-w-5xl mx-auto w-full">
+<a class="text-2xl font-bold font-['Noto_Serif_SC'] text-[#2d3435] dark:text-[#f9f9f9]" href="#">The Silent Curator</a>
+<div class="hidden md:flex gap-12 font-['Noto_Serif_SC'] uppercase tracking-widest text-sm items-center">
+<a class="text-[#2d3435] dark:text-[#f9f9f9] font-bold border-b border-[#5f5e5e] hover:opacity-80 transition-all" href="#">Home</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:text-[#2d3435] dark:hover:text-[#f9f9f9] transition-colors duration-300" href="#">Archives</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:text-[#2d3435] dark:hover:text-[#f9f9f9] transition-colors duration-300" href="#">About</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:text-[#2d3435] dark:hover:text-[#f9f9f9] transition-colors duration-300" href="#">Friends</a>
+</div>
+<!-- Mobile Menu Placeholder (Hidden based on JSON preference for high-end editorial) -->
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="max-w-4xl mx-auto px-8 mt-12 md:mt-24 min-h-screen">
+<!-- Hero Intro Section -->
+<header class="mb-32 space-y-6">
+<h1 class="text-5xl md:text-7xl font-headline font-black tracking-tight text-on-surface leading-tight">
+                静默的观察者
+            </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant font-light max-w-2xl leading-relaxed">
+                记录关于艺术、建筑与生活中的克制之美。在一个嘈杂的世界里，寻找那些值得被铭记的静默时刻。
+            </p>
+</header>
+<!-- Featured Post - Large Editorial Layout -->
+<section class="mb-32 group cursor-pointer">
+<div class="relative w-full aspect-[16/9] mb-12 overflow-hidden bg-surface-container-low">
+<img alt="Minimalist modern architecture" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="Minimalist modern concrete architecture with sharp shadows and soft morning light casting geometric shapes on a textured wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQuce9n7j6_4hHgIBfbzOyWJ_xTQ5t8_xhxSM3dI3rPbdr5bAGSJPHVWCyhNMW-YXVCt4lfKFH8jwkAw23sMQtLNDlDF2dErGRhsI4Gc9w9omDYlG4Lzp1kmmPI-i8WZ8CWydMsD9oLux3r4lHygFcaQwe9fPrt41zUWNRmSymlcNe1t9162LZ8mC-W4jnF6NrY81jO9ZaSN1wtZVbAxMkIccbk-vLvjITh9G-JwKcmwqcwHBmqGjMmFafivUI-QjTedVoVYZY8ZY"/>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4 text-xs font-medium tracking-[0.2em] text-primary uppercase">
+<span>2024.03.15</span>
+<span class="w-8 h-[1px] bg-outline-variant opacity-20"></span>
+<span>空间美学</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-headline font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
+                    阴翳礼赞：在光影之间重塑现代主义的边界
+                </h2>
+<p class="text-lg text-on-surface-variant max-w-3xl leading-relaxed">
+                    光影的交错不仅是视觉的博弈，更是建筑灵魂的低语。本文探讨了在当代极简主义建筑中，如何通过材质的选择与空间的留白，重现谷崎润一郎笔下那种幽玄的东方美学。
+                </p>
+</div>
+</section>
+<!-- Post List - Single Column Flow -->
+<div class="space-y-32">
+<!-- Post Item 1 -->
+<article class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start group">
+<div class="md:col-span-4 aspect-square overflow-hidden bg-surface-container-low">
+<img alt="Tea ceremony arrangement" class="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 transition-all duration-500" data-alt="Overhead shot of a minimalist tea ceremony setup with a stone cup and a single withered leaf on a textured linen surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzZH1w7PziQFMOCrr2p3Qdi12NZp4WvJ98CVCdu1OAp_W4g6UW7Pxa4MO5cPPHf65V8fias7y1YrbUOwTb6ySYa1_3Oc9qdYJwNhcktMDOCq0WOwNXKJ6z_lcyTM2b6KDiEmkPMIf4TTuauG92VbTnY7xn6NnZPf2NJBhAgEim3ESJSD4KfAyRsJiakqJJQT6nulOYgZrewlce8TTvymzfcGw3OaqVASRcDze2oRSXyfYHC5O4DrdUrwrHLSP9_2XrTP3XBIyfaWw"/>
+</div>
+<div class="md:col-span-8 flex flex-col justify-center h-full space-y-4">
+<div class="flex items-center gap-4 text-[10px] font-medium tracking-[0.3em] text-primary uppercase">
+<span>2024.03.10</span>
+<span>/</span>
+<span>生活艺术</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface group-hover:text-primary transition-colors cursor-pointer">
+                        克制的日常：寻回生活中的器物之魂
+                    </h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        在物品泛滥的时代，拥有一件真正经得起时间推敲的器物是一种奢侈。分享三件陪伴我五年的日常物件，以及它们如何改变了我对“拥有”的认知。
+                    </p>
+<div class="pt-2">
+<a class="text-sm font-semibold tracking-widest uppercase border-b border-on-surface pb-1 hover:border-primary hover:text-primary transition-all" href="#">Read More</a>
+</div>
+</div>
+</article>
+<!-- Post Item 2 -->
+<article class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start group">
+<div class="md:col-span-4 aspect-square overflow-hidden bg-surface-container-low">
+<img alt="Foggy mountain landscape" class="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 transition-all duration-500" data-alt="Ethereal foggy mountain landscape in winter with skeletal trees and soft white atmosphere and deep charcoal shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUMwIrdGvUJzrESEHD0KlEb_DsIQgSorcKBwHvxi4NIq64Kvzpt1S9pH4sn55GodgHlxXrBnglKkR_hs6CnllQAeBUSD3O5FwXVaqw2b3ZRQw8zVbnc_OPMvul7XQEOeMTsuhz03wHWTwsoV4A6uLiyrTmCKOhyTShrPTG94ZfKGS1eNri1NToOP6G1icgC7PgzIsfF90b1hWXqtJFYXDs5JI7mYbjhLbhtYQUy-SE4rWrRKljIkp1TOgW3SknkQLzvxOOlhdvP-4"/>
+</div>
+<div class="md:col-span-8 flex flex-col justify-center h-full space-y-4">
+<div class="flex items-center gap-4 text-[10px] font-medium tracking-[0.3em] text-primary uppercase">
+<span>2024.02.28</span>
+<span>/</span>
+<span>旅途札记</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface group-hover:text-primary transition-colors cursor-pointer">
+                        孤独的旅程：在北欧荒原寻找消逝的寒冷
+                    </h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        极夜之下的拉普兰，时间似乎陷入了停滞。在那里，白色的荒原成了思考最好的画纸。记录一次关于逃离、独处与自我发现的长途旅行。
+                    </p>
+<div class="pt-2">
+<a class="text-sm font-semibold tracking-widest uppercase border-b border-on-surface pb-1 hover:border-primary hover:text-primary transition-all" href="#">Read More</a>
+</div>
+</div>
+</article>
+<!-- Post Item 3 -->
+<article class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start group">
+<div class="md:col-span-4 aspect-square overflow-hidden bg-surface-container-low">
+<img alt="Modern art installation" class="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 transition-all duration-500" data-alt="Abstract art installation featuring white sheets of paper suspended in a dark gallery space with dramatic spotlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd4dFunHLM9Z7Mx8Jp_ONQuEMzPqtH1OlrcnxyMsXhUWbvplwKzlxzt6rI8RKKFITiuU0RRfYXjUe1hnSARkZw0PJfg6OF2eVjSh5E_gHTD3icA3FEubcz495LoqJWqX20Xq0k6ECpnzcuf-XWzhon0knoi8w8k-Vc9fJ4iJPOfFztwsme9fxYzWOPB0itU8-jU1uFy0cS3SZHzf9XfQZnBQgbZNj42Dx9kd_ehNb54EhFwvguS7EEI56Q_cfoa488336u6prxEfk"/>
+</div>
+<div class="md:col-span-8 flex flex-col justify-center h-full space-y-4">
+<div class="flex items-center gap-4 text-[10px] font-medium tracking-[0.3em] text-primary uppercase">
+<span>2024.02.14</span>
+<span>/</span>
+<span>策展手记</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface group-hover:text-primary transition-colors cursor-pointer">
+                        消失的观众：关于私人画廊的沉浸式实验
+                    </h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        当艺术不再是为了被“观看”而存在，它将如何自我表达？探讨在一场不设任何说明牌的展览中，观众如何建立起与作品之间最原始的感官连接。
+                    </p>
+<div class="pt-2">
+<a class="text-sm font-semibold tracking-widest uppercase border-b border-on-surface pb-1 hover:border-primary hover:text-primary transition-all" href="#">Read More</a>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<nav class="mt-32 mb-16 flex justify-center items-center gap-8">
+<a class="group flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="text-xs tracking-widest uppercase font-medium">Newer</span>
+</a>
+<div class="text-xs tracking-tighter font-light text-outline">01 / 12</div>
+<a class="group flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="text-xs tracking-widest uppercase font-medium">Older</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</nav>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 px-8 mt-32 bg-[#f9f9f9] dark:bg-[#1a1a1a]">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60 font-['Work_Sans'] text-xs tracking-tighter">
+<div class="text-[#5f5e5e] dark:text-[#d1d1d1] mb-8 md:mb-0">
+                © 2024 Editorial Scholasticism. All rights reserved.
+            </div>
+<div class="flex gap-12 items-center">
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:underline decoration-1 underline-offset-4 transition-all duration-200" href="#">Journal</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:underline decoration-1 underline-offset-4 transition-all duration-200" href="#">Contact</a>
+<a class="text-[#5f5e5e] dark:text-[#a0a0a0] hover:underline decoration-1 underline-offset-4 transition-all duration-200" href="#">RSS</a>
+</div>
+</div>
+</footer>
+</body></html>
