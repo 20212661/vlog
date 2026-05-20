@@ -15,22 +15,7 @@
   },
   "main": "data.js",
   "dependencies": {
-    "@chenglou/pretext": "^0.0.5",
-    "detect-libc": "^2.1.2",
-    "enhanced-resolve": "^5.20.1",
-    "graceful-fs": "^4.2.11",
-    "is-extglob": "^2.1.1",
-    "is-glob": "^4.0.3",
-    "jiti": "^2.6.1",
-    "lightningcss": "^1.32.0",
-    "lightningcss-win32-x64-msvc": "^1.32.0",
-    "magic-string": "^0.30.21",
-    "mri": "^1.2.0",
-    "node-addon-api": "^7.1.1",
-    "picocolors": "^1.1.1",
-    "picomatch": "^4.0.4",
-    "source-map-js": "^1.2.1",
-    "tapable": "^2.3.2"
+    "@chenglou/pretext": "^0.0.5"
   },
   "keywords": [],
   "author": "",
