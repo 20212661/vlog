@@ -219,6 +219,7 @@
             if (post._isUser) {
                 html += '<a href="admin.html?edit=' + post.id + '" class="hover:text-on-surface transition-colors" title="编辑"><span class="material-symbols-outlined text-lg">edit</span></a>';
                 html += '<button onclick="viewPost(\'' + post.id + '\')" class="hover:text-on-surface transition-colors" title="查看"><span class="material-symbols-outlined text-lg">visibility</span></button>';
+                html += '<button onclick="exportPost(\'' + post.id + '\')" class="hover:text-on-surface transition-colors" title="导出到 data.js（公开可见）"><span class="material-symbols-outlined text-lg">code</span></button>';
                 html += '<button onclick="deletePost(\'' + post.id + '\')" class="hover:text-error transition-colors" title="删除"><span class="material-symbols-outlined text-lg">delete</span></button>';
             } else {
                 html += '<a href="post.html?id=' + post.id + '" class="hover:text-on-surface transition-colors" title="查看"><span class="material-symbols-outlined text-lg">visibility</span></a>';
@@ -242,6 +243,54 @@
         updateStats();
         renderTable();
         showToast('文章已删除');
+    }
+
+    function exportPost(id) {
+        var userPosts = getUserPosts();
+        var post = userPosts.find(function(p) { return p.id === id; });
+        if (!post) return;
+
+        var lines = ['  {'];
+        lines.push("    id: '" + post.id + "',");
+        lines.push("    title: " + JSON.stringify(post.title) + ",");
+        lines.push("    category: " + JSON.stringify(post.category) + ",");
+        lines.push("    tags: " + JSON.stringify(post.tags) + ",");
+        lines.push("    date: " + JSON.stringify(post.date) + ",");
+        lines.push("    readTime: " + JSON.stringify(post.readTime) + ",");
+        lines.push("    author: " + JSON.stringify(post.author) + ",");
+        lines.push("    image: " + JSON.stringify(post.image || '') + ",");
+        lines.push("    excerpt: " + JSON.stringify(post.excerpt || '') + ",");
+        lines.push("    content: " + JSON.stringify(post.content || '') + "");
+        lines.push("  },");
+        var text = lines.join('\n');
+
+        var instructions = '/* 将此代码粘贴到 blog/data.js 的 BLOG_POSTS 数组中，然后 git push 即可公开 */\n\n' + text;
+
+        try {
+            navigator.clipboard.writeText(instructions).then(function() {
+                showToast('已复制！粘贴到 data.js 的 BLOG_POSTS 数组中 → git push 即可公开');
+            }, function() {
+                fallbackCopy(instructions);
+            });
+        } catch(e) {
+            fallbackCopy(instructions);
+        }
+    }
+
+    function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('已复制！粘贴到 data.js 的 BLOG_POSTS 数组中');
+        } catch(e) {
+            showToast('复制失败，请手动将文章数据添加到 data.js');
+        }
+        document.body.removeChild(ta);
     }
 
     function showToast(msg) {

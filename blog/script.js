@@ -1,7 +1,5 @@
 var currentCategory = 'all';
 var currentTag = 'all';
-var loadedCount = 0;
-var PAGE_SIZE = 3;
 
 document.addEventListener('DOMContentLoaded', function() {
   initTheme();
@@ -90,9 +88,34 @@ function initPostPage() {
 
   var params = new URLSearchParams(window.location.search);
   var postId = params.get('id') || '1';
-  var post = getPostById(postId);
 
-  // Fallback: search localStorage user posts directly if not found in BLOG_POSTS
+  // Try pre-rendered post first (for SEO — content is in the HTML)
+  var preRendered = document.getElementById('post-' + postId);
+  if (preRendered) {
+    document.querySelectorAll('.post-instance').forEach(function(el) {
+      el.style.display = el.id === 'post-' + postId ? 'flex' : 'none';
+    });
+    var dynamicFallback = document.getElementById('post-dynamic');
+    if (dynamicFallback) dynamicFallback.classList.add('hidden');
+
+    var title = preRendered.querySelector('h1');
+    if (title) document.title = title.textContent + ' - The Silent Curator';
+
+    var post = getPostById(postId);
+    if (post) renderRelatedPostsFor(post);
+    return;
+  }
+
+  // Dynamic fallback for user-created posts from localStorage
+  var dynamicEl = document.getElementById('post-dynamic');
+  if (!dynamicEl) return;
+
+  document.querySelectorAll('.post-instance').forEach(function(el) {
+    el.style.display = 'none';
+  });
+  dynamicEl.classList.remove('hidden');
+
+  var post = getPostById(postId);
   if (!post) {
     try {
       var userPosts = JSON.parse(localStorage.getItem('userBlogPosts') || '[]');
@@ -112,28 +135,28 @@ function initPostPage() {
 
   document.title = post.title + ' - The Silent Curator';
 
-  var categoryEl = articleContainer.querySelector('[data-field="category"]');
+  var categoryEl = dynamicEl.querySelector('[data-field="category"]');
   if (categoryEl) categoryEl.textContent = post.category;
 
-  var titleEl = articleContainer.querySelector('[data-field="title"]');
+  var titleEl = dynamicEl.querySelector('[data-field="title"]');
   if (titleEl) titleEl.textContent = post.title;
 
-  var authorEl = articleContainer.querySelector('[data-field="author"]');
+  var authorEl = dynamicEl.querySelector('[data-field="author"]');
   if (authorEl) authorEl.textContent = '作者：' + post.author;
 
-  var dateEl = articleContainer.querySelector('[data-field="date"]');
+  var dateEl = dynamicEl.querySelector('[data-field="date"]');
   if (dateEl) dateEl.textContent = post.date;
 
-  var readTimeEl = articleContainer.querySelector('[data-field="readTime"]');
+  var readTimeEl = dynamicEl.querySelector('[data-field="readTime"]');
   if (readTimeEl) readTimeEl.textContent = post.readTime;
 
-  var imageEl = articleContainer.querySelector('[data-field="image"]');
+  var imageEl = dynamicEl.querySelector('[data-field="image"]');
   if (imageEl) imageEl.src = post.image;
 
-  var bodyEl = articleContainer.querySelector('[data-field="body"]');
+  var bodyEl = dynamicEl.querySelector('[data-field="body"]');
   if (bodyEl) bodyEl.innerHTML = post.content;
 
-  var tagsEl = articleContainer.querySelector('[data-field="tags"]');
+  var tagsEl = dynamicEl.querySelector('[data-field="tags"]');
   if (tagsEl) {
     tagsEl.innerHTML = '';
     post.tags.forEach(function(tag) {
@@ -141,13 +164,16 @@ function initPostPage() {
     });
   }
 
+  renderRelatedPostsFor(post);
+}
+
+function renderRelatedPostsFor(post) {
   var relatedEl = document.getElementById('relatedPosts');
-  if (relatedEl) {
-    var related = BLOG_POSTS.filter(function(p) {
-      return p.id !== post.id && (p.category === post.category || p.tags.some(function(t) { return post.tags.indexOf(t) !== -1; }));
-    }).slice(0, 2);
-    renderRelatedPosts(relatedEl, related);
-  }
+  if (!relatedEl) return;
+  var related = BLOG_POSTS.filter(function(p) {
+    return p.id !== post.id && (p.category === post.category || p.tags.some(function(t) { return post.tags.indexOf(t) !== -1; }));
+  }).slice(0, 2);
+  renderRelatedPosts(relatedEl, related);
 }
 
 function renderRelatedPosts(container, posts) {
@@ -166,66 +192,8 @@ function renderRelatedPosts(container, posts) {
 function initHomePage() {
   var articleList = document.getElementById('articleList');
   if (!articleList) return;
-
-  loadedCount = 0;
-  articleList.innerHTML = '';
-  loadMoreArticles();
-
-  var loadMoreBtn = document.getElementById('loadMoreBtn');
-  if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', function() {
-      loadMoreArticles();
-    });
-  }
-}
-
-function loadMoreArticles() {
-  var articleList = document.getElementById('articleList');
-  if (!articleList) return;
-
-  var remaining = BLOG_POSTS.slice(loadedCount, loadedCount + PAGE_SIZE);
-
-  if (remaining.length === 0) {
-    var btn = document.getElementById('loadMoreBtn');
-    if (btn) {
-      btn.textContent = '没有更多文章了';
-      btn.disabled = true;
-      btn.classList.add('opacity-50', 'cursor-not-allowed');
-    }
-    return;
-  }
-
-  remaining.forEach(function(post) {
-    var article = document.createElement('a');
-    article.href = 'post.html?id=' + post.id;
-    article.className = 'group block';
-    article.innerHTML =
-      '<article class="flex flex-col md:flex-row gap-8">' +
-        '<div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">' +
-          '<img src="' + post.image + '" alt="' + post.title + '" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">' +
-        '</div>' +
-        '<div class="md:w-2/3">' +
-          '<div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">' + post.category + '</div>' +
-          '<h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">' + post.title + '</h3>' +
-          '<p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">' + post.excerpt + '</p>' +
-          '<div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">' +
-            '<span>' + post.date + '</span>' +
-            '<span>\u2022</span>' +
-            '<span>' + post.readTime + '</span>' +
-          '</div>' +
-        '</div>' +
-      '</article>';
-    articleList.appendChild(article);
-  });
-
-  loadedCount += remaining.length;
-
-  var btn = document.getElementById('loadMoreBtn');
-  if (btn && loadedCount >= BLOG_POSTS.length) {
-    btn.textContent = '没有更多文章了';
-    btn.disabled = true;
-    btn.classList.add('opacity-50', 'cursor-not-allowed');
-  }
+  // Articles are pre-rendered in the HTML for SEO.
+  // No dynamic loading needed.
 }
 
 function initCategoriesPage() {
