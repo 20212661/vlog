@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>编辑器 - The Silent Curator</title>
+    <meta name="robots" content="noindex, nofollow">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
     <style>
@@ -90,7 +91,7 @@
         <div class="text-xl md:text-2xl font-serif font-bold text-on-surface">The Silent Curator</div>
         <div class="flex items-center gap-4 md:gap-10">
             <div class="theme-toggle-container"></div>
-            <a href="index.html" class="text-on-surface font-bold border-b border-primary font-serif text-sm md:text-lg tracking-tight">写文章</a>
+            <a href="admin.html" class="text-on-surface font-bold border-b border-primary font-serif text-sm md:text-lg tracking-tight">写文章</a>
             <a href="manage.html" class="text-on-surface-variant hover:text-on-surface font-serif text-sm md:text-lg tracking-tight transition-colors duration-300">管理文章</a>
             <a href="index.html" class="text-on-surface-variant hover:text-on-surface font-serif text-sm md:text-lg tracking-tight transition-colors duration-300">← 博客</a>
         </div>
@@ -130,11 +131,11 @@
                     <div>
                         <label class="block text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-2">分类</label>
                         <select id="categoryInput" class="w-full appearance-none bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body text-sm text-on-surface">
-                            <option value="技术思考">技术思考</option>
-                            <option value="设计系统">设计系统</option>
-                            <option value="哲学思考">哲学思考</option>
-                            <option value="前端开发">前端开发</option>
                             <option value="生活随笔">生活随笔</option>
+                            <option value="旅行手记">旅行手记</option>
+                            <option value="人间食味">人间食味</option>
+                            <option value="读书观影">读书观影</option>
+                            <option value="短篇故事">短篇故事</option>
                         </select>
                     </div>
                     <div>
@@ -259,6 +260,14 @@
     document.getElementById('tagInput').addEventListener('keydown', function(e) {
         if (e.key === 'Enter') { e.preventDefault(); addTag(); }
     });
+
+    // ===== Category =====
+    // 分类下拉框里没有的旧分类（例如改版前的技术类目）回落到默认分类
+    function setCategory(value) {
+        var select = document.getElementById('categoryInput');
+        select.value = value || '生活随笔';
+        if (!select.value) select.value = '生活随笔';
+    }
 
     // ===== Format Toolbar =====
     function insertFormat(open, close) {
@@ -462,7 +471,7 @@
 
             if (draft.editId) document.getElementById('editId').value = draft.editId;
             document.getElementById('titleInput').value = draft.title || '';
-            document.getElementById('categoryInput').value = draft.category || '技术思考';
+            setCategory(draft.category);
             document.getElementById('authorInput').value = draft.author || '陈默';
             document.getElementById('imageInput').value = draft.image || '';
             document.getElementById('excerptInput').value = draft.excerpt || '';
@@ -540,7 +549,7 @@
     function resetForm() {
         document.getElementById('editId').value = '';
         document.getElementById('titleInput').value = '';
-        document.getElementById('categoryInput').value = '技术思考';
+        setCategory('生活随笔');
         document.getElementById('authorInput').value = '陈默';
         document.getElementById('imageInput').value = '';
         document.getElementById('excerptInput').value = '';
@@ -560,7 +569,7 @@
         if (!post) return;
         document.getElementById('editId').value = post.id;
         document.getElementById('titleInput').value = post.title;
-        document.getElementById('categoryInput').value = post.category;
+        setCategory(post.category);
         document.getElementById('authorInput').value = post.author;
         document.getElementById('imageInput').value = post.image || '';
         document.getElementById('excerptInput').value = post.excerpt || '';

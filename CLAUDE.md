@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-"The Silent Curator" — a personal static blog with an "Editorial Scholasticism" design system. Despite the parent folder name "VLOG", this is a **text-only blog** with no video functionality. The site includes: article listing, article detail, category browsing, about page, and an admin/editor for writing articles. All data is hardcoded or stored in `localStorage` — no backend.
+"The Silent Curator" — a **personal sharing blog** (个人分享博客) with an "Editorial Scholasticism" design system. Despite the parent folder name "VLOG", this is a **text-only blog** with no video functionality. The site includes: article listing, article detail, category browsing, about page, and an admin/editor for writing articles. All data is hardcoded or stored in `localStorage` — no backend.
+
+The editor (`admin.html`) and dashboard (`manage.html`) are owner tools: they are intentionally **not linked** from the public navigation and carry `noindex`, so they are reached by direct URL only. They write nothing but the visitor's own `localStorage`, so on a static host there is no real authentication to add (a hard-coded password would be readable in the page source). Publishing still requires a push to the repo.
+
+**Content positioning:** everyday-life sharing written in first person, in five categories — 生活随笔 (life essays), 旅行手记 (travel notes), 人间食味 (food), 读书观影 (books & films), 短篇故事 (short fiction). The site owner explicitly moved away from a tech/design/dev-blog tone, so keep new sample content non-technical and in this voice. The author name ("陈默"), avatar, bio and contact links are placeholders for the owner to replace.
 
 ## Build Commands
 
@@ -20,6 +24,8 @@ npm run build:pretext  # Bundle Pretext layout engine (esbuild IIFE) → js/pret
 
 There are no tests, no linter, and no formatter configured.
 
+Source files are checked out with **CRLF** line endings (`core.autocrlf=true`); keep CRLF when rewriting a file so diffs stay limited to the lines that actually changed.
+
 ## Architecture
 
 **Pure static HTML multi-page app** — no framework, no bundler for the main app. Each page is a standalone HTML file that shares `script.js` and `data.js` via `<script>` tags.
@@ -28,7 +34,7 @@ There are no tests, no linter, and no formatter configured.
 
 | File | Role |
 |------|------|
-| `data.js` | Blog post data (6 hardcoded posts in `BLOG_POSTS` array) + helper functions (`getPostById`, `getPostsByCategory`, `searchPosts`, etc.). Merges user-created posts from `localStorage` on load. |
+| `data.js` | Blog post data (7 hardcoded posts in `BLOG_POSTS` array) + helper functions (`getPostById`, `getPostsByCategory`, `searchPosts`, etc.). Merges user-created posts from `localStorage` on load. |
 | `script.js` | All page interaction logic — navigation, post rendering, search, pagination, back-to-top. Each HTML page calls the init functions it needs via `DOMContentLoaded`. |
 | `admin.html` | Split-pane article editor with live preview using the Pretext layout engine. Saves to `localStorage`. |
 | `manage.html` | Article management dashboard — list/filter/delete posts. |
@@ -41,6 +47,20 @@ There are no tests, no linter, and no formatter configured.
 2. Each page's HTML calls init functions from `script.js` on `DOMContentLoaded`
 3. `script.js` reads URL params (e.g. `?id=2`) and populates the DOM using `data-field` attributes
 4. Admin saves new posts to `localStorage` as JSON
+
+### Content Is Duplicated — Keep It in Sync
+
+Each built-in post exists in three places:
+
+1. `data.js` — the source of truth (`BLOG_POSTS`: metadata + full `content` HTML)
+2. `post.html` — every post is pre-rendered as `<article class="post-instance" id="post-N">` for SEO; `script.js` shows the one matching `?id=N`
+3. `index.html` — post 1 is the hand-written featured card; every other post is a "最新文章" card
+
+Editing a title / excerpt / date in `data.js` therefore requires the same edit in `post.html` and `index.html`.
+
+`BLOG_POSTS` is ordered newest-first and list pages render in that order. Ids are stable strings and do not have to follow it (id `'7'` sits above id `'1'`); never renumber a published id, since `post.html?id=` URLs depend on it.
+
+Category names must match **exactly** (string equality) across: `category` in `data.js`, the `data-category` cards in `categories.html`, the `?cat=` links in `index.html` / `about.html`, and the `<select id="categoryInput">` options in `admin.html`.
 
 ## Design System: Editorial Scholasticism
 
@@ -57,12 +77,13 @@ The design is documented in `stitch/scholar_s_ink/DESIGN.md`. These rules are **
 
 Uses Tailwind CSS v4 (not v3). Configuration is done via `@theme` in `css/input.css`, not a `tailwind.config.js`. The `@import "tailwindcss"` syntax replaces the old `@tailwind` directives. Custom prose styles for article content are defined directly in `input.css`.
 
-## Known Issues (from EVALUATION_REPORT.md)
+Build output (`css/output.css`, `js/pretext-layout.js`) is gitignored and produced by `npm run build` — locally before previewing, and in CI by `.github/workflows/deploy.yml`.
 
-The project has a comprehensive evaluation at `EVALUATION_REPORT.md` (dated 2026-04-14). Key P0 issues:
-- `post.html?id=X` routing — the `id` parameter is used in `script.js` to look up posts from `data.js`, but only works for posts that exist in the `BLOG_POSTS` array
-- Article data is hardcoded — the "24 articles" category counts in HTML are fake; real counts come from `getCategoryStats()`
-- No real search — `searchPosts()` searches the in-memory `BLOG_POSTS` array, which only includes the 6 hardcoded posts plus localStorage user posts
+## Known Issues
+
+- Only the 7 built-in posts are pre-rendered in `post.html`. User posts (in `localStorage`, or exported into `data.js`) render through the JS fallback `#post-dynamic`, so their content is not in the static HTML for crawlers.
+- "导出到 data.js" in `manage.html` only copies the post object to the clipboard; it does not update `post.html` / `index.html`.
+- `EVALUATION_REPORT.md` (dated 2026-04-14) is a historical audit — most of its P0 items (routing, search, Tailwind build, dark mode) have since been fixed.
 
 ## Directory Map
 

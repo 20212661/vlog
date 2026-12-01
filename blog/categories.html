@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文章分类 - The Silent Curator</title>
+    <meta name="description" content="The Silent Curator - 按主题浏览生活随笔、旅行手记、人间食味与读书观影。">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
 </head>
@@ -16,7 +17,6 @@
                 <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">首页</a>
                 <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold border-b border-primary transition-colors duration-300">分类</a>
                 <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">关于</a>
-                <a href="admin.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">写文章</a>
                 <button id="searchToggle" class="p-2 hover:bg-surface-container-low transition-colors" aria-label="搜索">
                     <span class="material-symbols-outlined">search</span>
                 </button>
@@ -38,7 +38,6 @@
                 <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">首页</a>
                 <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold py-2">分类</a>
                 <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">关于</a>
-                <a href="admin.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">写文章</a>
             </div>
         </div>
     </header>
@@ -50,7 +49,7 @@
                     文章分类
                 </h1>
                 <p class="font-body text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-                    探索不同主题的内容，找到你感兴趣的方向
+                    按主题翻一翻，看看有没有你感兴趣的内容
                 </p>
             </div>
         </section>
@@ -62,24 +61,29 @@
                     <p class="font-body text-sm text-on-surface-variant mb-4">查看所有主题的文章内容</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="技术思考">
-                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">技术思考</h3>
-                    <p class="font-body text-sm text-on-surface-variant mb-4">关于软件开发、架构设计和技术趋势的思考</p>
+                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="生活随笔">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">生活随笔</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">日常里的碎碎念，成长、心情与生活点滴</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="设计系统">
-                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">设计系统</h3>
-                    <p class="font-body text-sm text-on-surface-variant mb-4">UI/UX设计、设计系统、用户体验和美学探索</p>
+                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="旅行手记">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">旅行手记</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">走过的城市、看过的风景，和路上遇到的人</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="哲学思考">
-                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">哲学随笔</h3>
-                    <p class="font-body text-sm text-on-surface-variant mb-4">关于生活、工作和数字时代的思考与感悟</p>
+                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="人间食味">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">人间食味</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">厨房里的尝试、街角的小店，和记忆里的味道</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="前端开发">
-                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">前端开发</h3>
-                    <p class="font-body text-sm text-on-surface-variant mb-4">CSS架构、前端工程化和现代Web开发实践</p>
+                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="读书观影">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">读书观影</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">一本书、一部电影带来的触动与思考</p>
+                    <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
+                </a>
+                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="短篇故事">
+                    <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">短篇故事</h3>
+                    <p class="font-body text-sm text-on-surface-variant mb-4">虚构的人物，和一些没能说出口的话</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
             </div>
@@ -87,7 +91,7 @@
 
         <section class="mb-12">
             <div class="mb-6">
-                <h2 class="font-headline text-xl text-on-surface">热门标签</h2>
+                <h2 class="font-headline text-xl text-on-surface">标签</h2>
             </div>
             <div class="flex flex-wrap gap-3" id="tagContainer">
             </div>
@@ -102,11 +106,11 @@
     <footer class="w-full py-16 px-6 mt-16 bg-surface">
         <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60">
             <div class="font-body text-xs tracking-tighter text-primary mb-8 md:mb-0">
-                © 2024 The Silent Curator. All rights reserved.
+                © 2026 The Silent Curator. All rights reserved.
             </div>
             <div class="flex gap-8">
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">GitHub</a>
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">Twitter</a>
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">小红书</a>
+                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">B站</a>
                 <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">RSS</a>
             </div>
         </div>

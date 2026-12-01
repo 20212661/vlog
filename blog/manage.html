@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理文章 - The Silent Curator</title>
+    <meta name="robots" content="noindex, nofollow">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
     <style>
@@ -32,10 +33,10 @@
         <!-- Dashboard Header -->
         <header class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
             <div class="max-w-2xl">
-                <span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-4 block">Archive Management</span>
-                <h1 class="text-4xl md:text-5xl font-headline font-bold leading-tight text-on-surface">文稿库</h1>
+                <span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-4 block">Writing Desk</span>
+                <h1 class="text-4xl md:text-5xl font-headline font-bold leading-tight text-on-surface">我的文章</h1>
                 <p class="mt-4 text-base text-on-surface-variant leading-relaxed font-body">
-                    您的知识贡献管理中心。当前共 <span class="font-semibold text-on-surface" id="totalCount">0</span> 篇文章。
+                    你写下的每一篇文字都在这里。目前共有 <span class="font-semibold text-on-surface" id="totalCount">0</span> 篇。
                 </p>
             </div>
             <div>
@@ -65,7 +66,7 @@
         <!-- Filter Tabs -->
         <section class="mb-10">
             <div class="flex items-center justify-between mb-8 pb-4 border-b border-outline-variant/15">
-                <h2 class="text-2xl font-headline italic">近期文稿</h2>
+                <h2 class="text-2xl font-headline italic">文章列表</h2>
                 <div class="flex gap-6 font-label text-xs uppercase tracking-widest text-on-surface-variant" id="filterTabs">
                     <button class="filter-btn text-on-surface font-bold" data-filter="all" onclick="setFilter('all')">全部</button>
                     <button class="filter-btn hover:text-on-surface transition-colors" data-filter="published" onclick="setFilter('published')">已发布</button>
@@ -104,7 +105,7 @@
     <footer class="bg-surface border-t border-outline-variant/10">
         <div class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-10 max-w-screen-2xl mx-auto">
             <div class="text-lg font-serif italic text-on-surface mb-4 md:mb-0">The Silent Curator</div>
-            <div class="font-sans text-xs uppercase tracking-widest text-on-surface-variant">© 2024 The Silent Curator</div>
+            <div class="font-sans text-xs uppercase tracking-widest text-on-surface-variant">© 2026 The Silent Curator</div>
         </div>
     </footer>
 

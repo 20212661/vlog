@@ -178,6 +178,9 @@ function renderRelatedPostsFor(post) {
 
 function renderRelatedPosts(container, posts) {
   container.innerHTML = '';
+  // Hide the whole section when nothing is related (e.g. the only post in its category)
+  var section = container.closest('section');
+  if (section) section.classList.toggle('hidden', posts.length === 0);
   posts.forEach(function(post) {
     container.innerHTML +=
       '<a href="post.html?id=' + post.id + '" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">' +
