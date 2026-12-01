@@ -292,3 +292,9 @@ body {
 .theme-toggle:hover {
   color: var(--color-on-surface);
 }
+
+/* Owner gate: hide the editor/manager until the passcode is entered.
+   The class is set by an inline <head> script on admin.html / manage.html. */
+.owner-locked body > :not(#ownerGate) {
+  visibility: hidden;
+}

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initCategoriesPage();
   initSearch();
   initBackToTop();
+  initOwnerGate();
 });
 
 // ===== Dark Mode Toggle =====
@@ -398,4 +399,105 @@ function initBackToTop() {
       ticking = true;
     }
   });
+}
+
+// ===== Owner Entrance =====
+// Passcode check for the editor / manager. Stored as SHA-256 of (salt + password) —
+// never put the plain password here. Courtesy lock only: it runs in the visitor's browser.
+var OWNER_ACCESS = { salt: 'the-silent-curator', hash: 'a5d81ecaf5835c1991298b0a15c0b873b167a047e0bb1445aa281634b0d99d0b' };
+
+function initOwnerGate() {
+  // Set by the inline <head> script of admin.html / manage.html when this tab is not unlocked
+  if (document.documentElement.classList.contains('owner-locked')) openOwnerGate(true);
+
+  var entry = document.getElementById('ownerEntry');
+  if (entry) {
+    entry.addEventListener('click', function() { openOwnerGate(false); });
+  }
+
+  var lock = document.getElementById('ownerLock');
+  if (lock) {
+    lock.addEventListener('click', function() {
+      sessionStorage.removeItem('ownerOk');
+      window.location.href = 'index.html';
+    });
+  }
+}
+
+function ownerPasswordHash(password) {
+  var data = new TextEncoder().encode(OWNER_ACCESS.salt + password);
+  return crypto.subtle.digest('SHA-256', data).then(function(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function(b) {
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('');
+  });
+}
+
+function openOwnerGate(required) {
+  var existing = document.getElementById('ownerGate');
+  if (existing) {
+    document.getElementById('ownerGateInput').focus();
+    return;
+  }
+
+  document.body.insertAdjacentHTML('beforeend',
+    '<div id="ownerGate" role="dialog" aria-modal="true" aria-label="管理密码" class="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-surface/70 backdrop-blur-[20px]">' +
+      '<form id="ownerGateForm" class="w-full max-w-sm bg-surface-container-lowest p-8 md:p-10 shadow-[0_32px_48px_rgba(45,52,53,0.06)]">' +
+        '<span class="material-symbols-outlined text-primary text-2xl mb-6">lock</span>' +
+        '<h2 class="font-headline text-2xl mb-3 text-on-surface">主人入口</h2>' +
+        '<p class="font-body text-sm text-on-surface-variant mb-8">请输入管理密码</p>' +
+        '<input type="password" id="ownerGateInput" autocomplete="current-password" placeholder="管理密码" class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-0 py-3 font-body text-on-surface placeholder:text-outline-variant/60">' +
+        '<p id="ownerGateError" class="font-body text-sm text-error mt-3 hidden">密码不对，再试一次</p>' +
+        '<div class="flex items-center justify-between mt-8">' +
+          '<button type="button" id="ownerGateCancel" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors">返回</button>' +
+          '<button type="submit" class="px-8 py-3 bg-primary text-on-primary font-label text-sm tracking-widest uppercase hover:opacity-90 transition-opacity">进入</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>');
+  var gate = document.getElementById('ownerGate');
+  var form = document.getElementById('ownerGateForm');
+  var input = document.getElementById('ownerGateInput');
+  var error = document.getElementById('ownerGateError');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    ownerPasswordHash(input.value).then(function(hash) {
+      if (hash !== OWNER_ACCESS.hash) {
+        input.value = '';
+        input.focus();
+        error.textContent = '密码不对，再试一次';
+        error.classList.remove('hidden');
+        return;
+      }
+      try { sessionStorage.setItem('ownerOk', '1'); } catch(e2) {}
+      if (required) {
+        document.documentElement.classList.remove('owner-locked');
+        gate.remove();
+      } else {
+        window.location.href = 'admin.html';
+      }
+    }).catch(function() {
+      error.textContent = '当前浏览器无法验证密码';
+      error.classList.remove('hidden');
+    });
+  });
+
+  var onKey = function(e) { if (e.key === 'Escape') closeGate(); };
+  var closeGate = function() {
+    gate.remove();
+    document.removeEventListener('keydown', onKey);
+  };
+
+  document.getElementById('ownerGateCancel').addEventListener('click', function() {
+    if (required) window.location.href = 'index.html';
+    else closeGate();
+  });
+
+  // An optional gate can be dismissed; a required one can only be answered or left
+  if (!required) {
+    gate.addEventListener('click', function(e) { if (e.target === gate) closeGate(); });
+    document.addEventListener('keydown', onKey);
+  }
+
+  input.focus();
 }

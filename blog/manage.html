@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理文章 - The Silent Curator</title>
     <meta name="robots" content="noindex, nofollow">
+    <script>
+    // Hide the dashboard until the owner has entered the passcode (see initOwnerGate in script.js)
+    try { if (!sessionStorage.getItem('ownerOk')) document.documentElement.classList.add('owner-locked'); } catch(e) {}
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
     <style>
@@ -25,6 +29,7 @@
             <div class="theme-toggle-container"></div>
             <a href="admin.html" class="text-on-surface-variant hover:text-on-surface font-serif text-sm md:text-lg tracking-tight transition-colors duration-300">写文章</a>
             <a href="manage.html" class="text-on-surface font-bold border-b border-primary font-serif text-sm md:text-lg tracking-tight">管理文章</a>
+            <button id="ownerLock" title="锁定并返回博客" aria-label="锁定并返回博客" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300"><span class="material-symbols-outlined text-lg align-middle">lock</span></button>
             <a href="index.html" class="text-on-surface-variant hover:text-on-surface font-serif text-sm md:text-lg tracking-tight transition-colors duration-300">← 博客</a>
         </div>
     </nav>
