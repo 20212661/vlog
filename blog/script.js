@@ -404,7 +404,7 @@ function initBackToTop() {
 // ===== Owner Entrance =====
 // Passcode check for the editor / manager. Stored as SHA-256 of (salt + password) —
 // never put the plain password here. Courtesy lock only: it runs in the visitor's browser.
-var OWNER_ACCESS = { salt: 'the-silent-curator', hash: 'a5d81ecaf5835c1991298b0a15c0b873b167a047e0bb1445aa281634b0d99d0b' };
+var OWNER_ACCESS = { salt: 'the-silent-curator', hash: '16530c7fe2d09329dbbebf25224bd5f92baf02f05c15cdd0a4d654e80824eb7a' };
 
 function initOwnerGate() {
   // Set by the inline <head> script of admin.html / manage.html when this tab is not unlocked
