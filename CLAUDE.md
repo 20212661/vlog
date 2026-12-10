@@ -34,7 +34,7 @@ Source files are checked out with **CRLF** line endings (`core.autocrlf=true`); 
 
 | File | Role |
 |------|------|
-| `data.js` | Blog post data (7 hardcoded posts in `BLOG_POSTS` array) + helper functions (`getPostById`, `getPostsByCategory`, `searchPosts`, etc.). Merges user-created posts from `localStorage` on load. |
+| `data.js` | Blog post data (9 hardcoded posts in `BLOG_POSTS` array) + helper functions (`getPostById`, `getPostsByCategory`, `searchPosts`, etc.). Merges user-created posts from `localStorage` on load. |
 | `script.js` | All page interaction logic — navigation, post rendering, search, pagination, back-to-top. Each HTML page calls the init functions it needs via `DOMContentLoaded`. |
 | `admin.html` | Split-pane article editor with live preview using the Pretext layout engine. Saves to `localStorage`. |
 | `manage.html` | Article management dashboard — list/filter/delete posts. |
@@ -81,7 +81,7 @@ Build output (`css/output.css`, `js/pretext-layout.js`) is gitignored and produc
 
 ## Known Issues
 
-- Only the 7 built-in posts are pre-rendered in `post.html`. User posts (in `localStorage`, or exported into `data.js`) render through the JS fallback `#post-dynamic`, so their content is not in the static HTML for crawlers.
+- Only the 9 built-in posts are pre-rendered in `post.html`. User posts (in `localStorage`, or exported into `data.js`) render through the JS fallback `#post-dynamic`, so their content is not in the static HTML for crawlers.
 - "导出到 data.js" in `manage.html` only copies the post object to the clipboard; it does not update `post.html` / `index.html`.
 - `EVALUATION_REPORT.md` (dated 2026-04-14) is a historical audit — most of its P0 items (routing, search, Tailwind build, dark mode) have since been fixed.
 
