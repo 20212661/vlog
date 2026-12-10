@@ -446,7 +446,7 @@ function openOwnerGate(required) {
         '<span class="material-symbols-outlined text-primary text-2xl mb-6">lock</span>' +
         '<h2 class="font-headline text-2xl mb-3 text-on-surface">主人入口</h2>' +
         '<p class="font-body text-sm text-on-surface-variant mb-8">请输入管理密码</p>' +
-        '<input type="password" id="ownerGateInput" autocomplete="current-password" placeholder="管理密码" class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-0 py-3 font-body text-on-surface placeholder:text-outline-variant/60">' +
+        '<input type="password" id="ownerGateInput" autocomplete="current-password" placeholder="管理密码" class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-3 py-3 font-body text-on-surface placeholder:text-outline-variant/60">' +
         '<p id="ownerGateError" class="font-body text-sm text-error mt-3 hidden">密码不对，再试一次</p>' +
         '<div class="flex items-center justify-between mt-8">' +
           '<button type="button" id="ownerGateCancel" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors">返回</button>' +
