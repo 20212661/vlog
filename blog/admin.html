@@ -9,14 +9,14 @@
     // Hide the editor until the owner has entered the passcode (see initOwnerGate in script.js)
     try { if (!sessionStorage.getItem('ownerOk')) document.documentElement.classList.add('owner-locked'); } catch(e) {}
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
     <style>
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
-        body { font-family: 'Work Sans', sans-serif; overflow: hidden; }
-        h1, h2, h3, .font-serif { font-family: 'Noto Serif SC', serif; }
-        .scholar-ink-preview { font-family: 'Noto Serif SC', serif; line-height: 1.8; color: #2d3435; }
-        .scholar-ink-preview blockquote { border-left: 2px solid #5f5e5e; padding-left: 1.5rem; margin: 2.5rem 0; font-style: italic; color: #5a6061; }
+        body { font-family: var(--font-body); overflow: hidden; }
+        h1, h2, h3, .font-serif { font-family: var(--font-headline); }
+        .scholar-ink-preview { font-family: var(--font-body); line-height: 1.95; color: var(--color-on-surface); }
+        .scholar-ink-preview blockquote { border-left: 2px solid var(--color-on-surface); padding-left: 1.25rem; margin: 2rem 0; color: var(--color-on-surface-variant); }
         .scholar-ink-preview h2 { font-size: 1.875rem; line-height: 2.25rem; margin-top: 3rem; margin-bottom: 1.5rem; font-weight: 700; }
         .scholar-ink-preview h3 { font-size: 1.5rem; line-height: 2rem; margin-top: 2rem; margin-bottom: 1rem; font-weight: 700; }
         .scholar-ink-preview p { margin-bottom: 1.5rem; line-height: 1.8; opacity: 0.9; }
@@ -25,11 +25,11 @@
         .scholar-ink-preview strong { font-weight: 600; }
         .custom-scrollbar::-webkit-scrollbar { width: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dde4e5; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #adb3b4; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-outline-variant); border-radius: 9999px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--color-on-surface-variant); }
         .divider-handle { width: 4px; cursor: col-resize; background: transparent; transition: background 0.2s; flex-shrink: 0; }
-        .divider-handle:hover, .divider-handle.active { background: #5f5e5e; }
-        .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); padding: 1rem 2rem; background: #5f5e5e; color: #faf7f6; font-size: 0.875rem; letter-spacing: 0.05em; z-index: 100; opacity: 0; transition: opacity 0.3s; }
+        .divider-handle:hover, .divider-handle.active { background: var(--color-on-surface); }
+        .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); padding: 0.65rem 1.4rem; border-radius: 9999px; background: var(--color-on-surface); color: var(--color-surface); font-size: 0.8125rem; z-index: 100; opacity: 0; transition: opacity 0.25s; }
         .toast.show { opacity: 1; }
 
         /* Line Gutter */
@@ -91,8 +91,8 @@
 </head>
 <body class="font-body selection:bg-primary-container selection:text-on-primary-container bg-surface text-on-surface flex flex-col h-screen">
     <!-- TopNavBar -->
-    <nav class="bg-surface border-b border-outline-variant/10 flex justify-between items-center w-full px-8 md:px-12 py-5 z-50 flex-shrink-0">
-        <div class="text-xl md:text-2xl font-serif font-bold text-on-surface">The Silent Curator</div>
+    <nav class="bg-surface/90 backdrop-blur-md border-b border-outline-variant flex justify-between items-center w-full px-6 md:px-10 h-16 z-50 flex-shrink-0">
+        <div class="text-[15px] font-medium tracking-tight text-on-surface">The Silent Curator</div>
         <div class="flex items-center gap-4 md:gap-10">
             <div class="theme-toggle-container"></div>
             <a href="admin.html" class="text-on-surface font-bold border-b border-primary font-serif text-sm md:text-lg tracking-tight">写文章</a>
@@ -109,14 +109,14 @@
             <!-- Editor Toolbar -->
             <div class="flex items-center justify-between px-6 py-3 border-b border-outline-variant/10 flex-shrink-0">
                 <div class="flex items-center gap-1">
-                    <button onclick="insertFormat('strong','/strong')" class="p-2 hover:bg-surface-container-low transition-colors" title="加粗"><span class="material-symbols-outlined text-xl">format_bold</span></button>
-                    <button onclick="insertFormat('em','/em')" class="p-2 hover:bg-surface-container-low transition-colors" title="斜体"><span class="material-symbols-outlined text-xl">format_italic</span></button>
+                    <button onclick="insertFormat('strong','/strong')" class="p-2 rounded-lg hover:bg-surface-container-low transition-colors" title="加粗"><span class="material-symbols-outlined text-xl">format_bold</span></button>
+                    <button onclick="insertFormat('em','/em')" class="p-2 rounded-lg hover:bg-surface-container-low transition-colors" title="斜体"><span class="material-symbols-outlined text-xl">format_italic</span></button>
                     <div class="w-px h-4 bg-outline-variant/20 mx-1"></div>
-                    <button onclick="insertFormat('h2','/h2')" class="p-2 hover:bg-surface-container-low transition-colors font-headline font-bold text-sm">H2</button>
-                    <button onclick="insertFormat('h3','/h3')" class="p-2 hover:bg-surface-container-low transition-colors font-headline font-bold text-xs">H3</button>
+                    <button onclick="insertFormat('h2','/h2')" class="p-2 rounded-lg hover:bg-surface-container-low transition-colors font-headline font-medium text-sm">H2</button>
+                    <button onclick="insertFormat('h3','/h3')" class="p-2 rounded-lg hover:bg-surface-container-low transition-colors font-headline font-medium text-xs">H3</button>
                     <div class="w-px h-4 bg-outline-variant/20 mx-1"></div>
-                    <button onclick="insertFormat('blockquote','/blockquote')" class="p-2 hover:bg-surface-container-low transition-colors" title="引用"><span class="material-symbols-outlined text-xl">format_quote</span></button>
-                    <button onclick="insertFormat('ul','/ul')" class="p-2 hover:bg-surface-container-low transition-colors" title="列表"><span class="material-symbols-outlined text-xl">format_list_bulleted</span></button>
+                    <button onclick="insertFormat('blockquote','/blockquote')" class="p-2 rounded-lg hover:bg-surface-container-low transition-colors" title="引用"><span class="material-symbols-outlined text-xl">format_quote</span></button>
+                    <button onclick="insertFormat('ul','/ul')" class="p-2 rounded-lg hover:bg-surface-container-low transition-colors" title="列表"><span class="material-symbols-outlined text-xl">format_list_bulleted</span></button>
                 </div>
                 <div id="autoSaveStatus" class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-medium">实时预览</div>
             </div>
@@ -155,7 +155,7 @@
                     <div class="flex flex-wrap gap-2 mb-2" id="tagContainer"></div>
                     <div class="flex gap-2">
                         <input type="text" id="tagInput" placeholder="输入标签后按回车..." class="flex-1 bg-transparent border-b border-outline-variant/20 py-2 focus:border-primary focus:ring-0 font-body text-sm text-on-surface placeholder:text-outline-variant/40">
-                        <button onclick="addTag()" class="text-[10px] uppercase tracking-widest bg-surface-container-low px-3 py-1 hover:bg-surface-container-high transition-colors text-on-surface-variant">添加</button>
+                        <button onclick="addTag()" class="text-xs rounded-full bg-surface-container-low px-4 py-1.5 hover:bg-surface-container-high transition-colors text-on-surface-variant">添加</button>
                     </div>
                 </div>
 

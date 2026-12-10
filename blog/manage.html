@@ -9,22 +9,22 @@
     // Hide the dashboard until the owner has entered the passcode (see initOwnerGate in script.js)
     try { if (!sessionStorage.getItem('ownerOk')) document.documentElement.classList.add('owner-locked'); } catch(e) {}
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
     <style>
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
-        body { font-family: 'Work Sans', sans-serif; }
-        h1, h2, h3, .font-serif { font-family: 'Noto Serif SC', serif; }
+        body { font-family: var(--font-body); }
+        h1, h2, h3, .font-serif { font-family: var(--font-headline); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); padding: 1rem 2rem; background: #5f5e5e; color: #faf7f6; font-size: 0.875rem; letter-spacing: 0.05em; z-index: 100; opacity: 0; transition: opacity 0.3s; }
+        .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); padding: 0.65rem 1.4rem; border-radius: 9999px; background: var(--color-on-surface); color: var(--color-surface); font-size: 0.8125rem; z-index: 100; opacity: 0; transition: opacity 0.25s; }
         .toast.show { opacity: 1; }
         tr { transition: background-color 0.15s; }
     </style>
 </head>
 <body class="font-body selection:bg-primary-container selection:text-on-primary-container bg-surface text-on-surface min-h-screen">
     <!-- TopNavBar -->
-    <nav class="bg-surface border-b border-outline-variant/10 flex justify-between items-center w-full px-8 md:px-12 py-6 max-w-screen-2xl mx-auto sticky top-0 z-50 bg-surface/95 backdrop-blur-md">
-        <div class="text-xl md:text-2xl font-serif font-bold text-on-surface">The Silent Curator</div>
+    <nav class="bg-surface/90 backdrop-blur-md border-b border-outline-variant flex justify-between items-center w-full px-6 md:px-10 h-16 max-w-screen-2xl mx-auto sticky top-0 z-50">
+        <div class="text-[15px] font-medium tracking-tight text-on-surface">The Silent Curator</div>
         <div class="flex items-center gap-4 md:gap-10">
             <div class="theme-toggle-container"></div>
             <a href="admin.html" class="text-on-surface-variant hover:text-on-surface font-serif text-sm md:text-lg tracking-tight transition-colors duration-300">写文章</a>
@@ -45,7 +45,7 @@
                 </p>
             </div>
             <div>
-                <a href="admin.html" class="bg-primary text-on-primary px-8 py-4 font-label font-medium text-sm tracking-widest uppercase hover:opacity-90 transition-opacity flex items-center gap-3 inline-flex">
+                <a href="admin.html" class="rounded-full bg-primary text-on-primary px-6 py-3 font-label font-medium text-sm hover:opacity-85 transition-opacity items-center gap-2 inline-flex">
                     <span class="material-symbols-outlined text-sm">add</span>
                     创建新文章
                 </a>
@@ -54,15 +54,15 @@
 
         <!-- Stats Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20" id="statsGrid">
-            <div class="bg-surface-container-low p-8 border-l border-primary/20">
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7">
                 <p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">已发布</p>
                 <h3 class="text-3xl font-headline font-bold" id="publishedCount">0</h3>
             </div>
-            <div class="bg-surface-container-low p-8 border-l border-primary/20">
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7">
                 <p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">草稿</p>
                 <h3 class="text-3xl font-headline font-bold" id="draftCount">0</h3>
             </div>
-            <div class="bg-surface-container-low p-8 border-l border-primary/20">
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7">
                 <p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">分类数</p>
                 <h3 class="text-3xl font-headline font-bold" id="categoryCount">0</h3>
             </div>

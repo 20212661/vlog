@@ -62,16 +62,15 @@ Editing a title / excerpt / date in `data.js` therefore requires the same edit i
 
 Category names must match **exactly** (string equality) across: `category` in `data.js`, the `data-category` cards in `categories.html`, the `?cat=` links in `index.html` / `about.html`, and the `<select id="categoryInput">` options in `admin.html`.
 
-## Design System: Editorial Scholasticism
+## Design System: Minimal Gallery (极简画廊风)
 
-The design is documented in `stitch/scholar_s_ink/DESIGN.md`. These rules are **mandatory** for any UI change:
+The visual direction has been updated from the earlier 0px Editorial Scholasticism prototype to a clean **Minimal Gallery** system:
 
-- **No rounded corners** — all `border-radius` must be `0px`. No exceptions.
-- **No borders or HR lines** — section boundaries use tonal shifts (`surface-container-low` vs `surface`) and whitespace only. If a visual guide is absolutely necessary, use `outline-variant` at 15% opacity.
-- **No standard drop shadows** — depth comes from "tonal stacking" (layering different surface colors). Floating elements use ambient shadows: 32-48px blur, 4-6% opacity, tinted with `on-surface` (#2d3435).
-- **Typography hierarchy** — Noto Serif SC for headlines, Work Sans for body/labels. Headlines significantly larger than body to create editorial hierarchy.
-- **Color palette** — desaturated charcoal: Surface `#f9f9f9`, On-Surface `#2d3435`, Primary `#5f5e5e`. No bright accents; use weight changes or `primary-container` background shifts for emphasis.
-- **Glass overlays** — navigation overlays use `surface-container-lowest` + 20px `backdrop-blur`.
+- **Pure neutral palette** — Light mode uses pure white (`#ffffff`) surface, `#f5f6f8` soft container, `#111111` primary ink, `#717680` muted copy, and `#eceef2` hairline borders. Dark mode uses pure minimal noir (`#09090b` surface, `#141417` container, `#fafafa` ink, `#222227` hairlines) without muddy warm or tinted greys.
+- **Gallery image framing** — Photos are displayed in full color (no forced `grayscale`) inside `.gallery-img-wrap` containers with `18px` rounded corners and a subtle hover scale (`1.03`).
+- **Rounded surfaces & pills** — Cards use `rounded-2xl` with subtle `1px` `border-outline-variant`; tags, search inputs, and primary action buttons use `rounded-full`.
+- **Typography** — `Inter` + `Noto Sans SC` for clean modern UI and body reading (`line-height: 1.95`), with `Noto Serif SC` kept available for optional literary accents.
+- **Glass navigation** — Compact `h-16` sticky header using `bg-surface/85` + `backdrop-blur-md` + `border-b border-outline-variant`.
 
 ## Tailwind v4 Setup
 

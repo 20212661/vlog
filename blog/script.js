@@ -361,8 +361,8 @@ function initSearch() {
 
     results.forEach(function(post) {
       searchResults.innerHTML +=
-        '<a href="post.html?id=' + post.id + '" class="block py-4 hover:bg-surface-container-low transition-colors px-2">' +
-          '<div class="inline-block mb-2 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">' + post.category + '</div>' +
+        '<a href="post.html?id=' + post.id + '" class="block py-3.5 px-4 rounded-xl hover:bg-surface-container-low transition-colors">' +
+          '<div class="inline-block mb-2 px-3 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">' + post.category + '</div>' +
           '<h4 class="font-headline text-lg mb-1">' + post.title + '</h4>' +
           '<p class="font-body text-sm text-on-surface-variant">' + post.excerpt.substring(0, 80) + '...</p>' +
         '</a>';
@@ -379,7 +379,7 @@ function initSearch() {
 function initBackToTop() {
   var button = document.createElement('button');
   button.innerHTML = '<span class="material-symbols-outlined">arrow_upward</span>';
-  button.className = 'fixed bottom-8 right-8 p-3 bg-primary text-on-primary hover:opacity-90 transition-opacity hidden z-50';
+  button.className = 'fixed bottom-8 right-8 w-11 h-11 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center hover:opacity-85 transition-opacity hidden z-50';
   button.setAttribute('aria-label', '返回顶部');
   button.addEventListener('click', function() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -443,15 +443,15 @@ function openOwnerGate(required) {
 
   document.body.insertAdjacentHTML('beforeend',
     '<div id="ownerGate" role="dialog" aria-modal="true" aria-label="管理密码" class="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-surface/70 backdrop-blur-[20px]">' +
-      '<form id="ownerGateForm" class="w-full max-w-sm bg-surface-container-lowest p-8 md:p-10 shadow-[0_32px_48px_rgba(45,52,53,0.06)]">' +
+      '<form id="ownerGateForm" class="w-full max-w-sm rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 md:p-9 shadow-xl">' +
         '<span class="material-symbols-outlined text-primary text-2xl mb-6">lock</span>' +
         '<h2 class="font-headline text-2xl mb-3 text-on-surface">主人入口</h2>' +
         '<p class="font-body text-sm text-on-surface-variant mb-8">请输入管理密码</p>' +
-        '<input type="password" id="ownerGateInput" autocomplete="current-password" placeholder="管理密码" class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-3 py-3 font-body text-on-surface placeholder:text-outline-variant/60">' +
+        '<input type="password" id="ownerGateInput" autocomplete="current-password" placeholder="管理密码" class="w-full rounded-xl bg-surface-container-low border border-outline-variant focus:outline-none focus:border-on-surface px-4 py-3 font-body text-sm text-on-surface placeholder:text-on-surface-variant/60">' +
         '<p id="ownerGateError" class="font-body text-sm text-error mt-3 hidden">密码不对，再试一次</p>' +
         '<div class="flex items-center justify-between mt-8">' +
           '<button type="button" id="ownerGateCancel" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors">返回</button>' +
-          '<button type="submit" class="px-8 py-3 bg-primary text-on-primary font-label text-sm tracking-widest uppercase hover:opacity-90 transition-opacity">进入</button>' +
+          '<button type="submit" class="px-7 py-2.5 rounded-full bg-primary text-on-primary font-label text-sm font-medium hover:opacity-85 transition-opacity">进入</button>' +
         '</div>' +
       '</form>' +
     '</div>');
