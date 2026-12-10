@@ -5,43 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文章详情 - The Silent Curator</title>
     <meta name="description" content="The Silent Curator - 一个记录生活、旅行、美食与阅读的个人分享博客">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
 </head>
 <body class="font-body selection:bg-primary-container selection:text-on-primary-container">
-    <header class="w-full top-0 px-6 py-10 bg-surface sticky z-50 backdrop-blur-md bg-surface/90">
-        <nav class="flex justify-between items-baseline max-w-5xl mx-auto w-full">
-            <a href="index.html" class="text-2xl font-bold font-headline text-on-surface">The Silent Curator</a>
-            <div class="hidden md:flex gap-8 items-center">
+    <div id="readProgress" aria-hidden="true"></div>
+    <header class="w-full top-0 px-6 sticky z-50 backdrop-blur-md bg-surface/85 border-b border-outline-variant">
+        <nav class="flex justify-between items-center h-16 max-w-5xl mx-auto w-full">
+            <a href="index.html" class="text-[15px] font-medium tracking-tight text-on-surface hover:opacity-70 transition-opacity">The Silent Curator</a>
+            <div class="hidden md:flex gap-6 items-center">
+                <a href="index.html" class="text-[13px] text-on-surface-variant hover:text-on-surface transition-colors">首页</a>
+                <a href="categories.html" class="text-[13px] text-on-surface-variant hover:text-on-surface transition-colors">分类</a>
+                <a href="about.html" class="text-[13px] text-on-surface-variant hover:text-on-surface transition-colors">关于</a>
+                <div class="flex items-center gap-1 pl-4 border-l border-outline-variant">
+                    <div class="theme-toggle-container"></div>
+                    <button id="searchToggle" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" aria-label="搜索">
+                        <span class="material-symbols-outlined" style="font-size:20px">search</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex md:hidden items-center gap-2">
                 <div class="theme-toggle-container"></div>
-                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">首页</a>
-                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">分类</a>
-                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">关于</a>
-                <button id="searchToggle" class="p-2 hover:bg-surface-container-low transition-colors" aria-label="搜索">
-                    <span class="material-symbols-outlined">search</span>
+                <button id="mobileMenuToggle" class="p-2 rounded-full hover:bg-surface-container-low" aria-label="菜单">
+                    <span class="material-symbols-outlined">menu</span>
                 </button>
             </div>
-            <button id="mobileMenuToggle" class="md:hidden p-2" aria-label="菜单">
-                <span class="material-symbols-outlined">menu</span>
-            </button>
         </nav>
-        <div id="searchBar" class="max-w-5xl mx-auto mt-8 hidden">
+        <div id="searchBar" class="max-w-5xl mx-auto pb-5 pt-2 hidden">
             <div class="relative">
-                <span class="absolute left-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
-                <input type="text" id="searchInput" placeholder="搜索全站文章..." class="w-full pl-10 pr-4 py-3 bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-0 font-body placeholder:text-outline-variant/60">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant" style="font-size:20px">search</span>
+                <input type="text" id="searchInput" placeholder="搜索全站文章标题、内容、分类、标签..." class="w-full pl-11 pr-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant focus:outline-none focus:border-on-surface font-body text-sm placeholder:text-on-surface-variant/60">
             </div>
-            <div id="searchResults" class="hidden mt-4 bg-surface-container-lowest p-6 max-h-96 overflow-y-auto"></div>
+            <div id="searchResults" class="hidden mt-3 rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 max-h-96 overflow-y-auto"></div>
         </div>
-        <div id="mobileMenu" class="md:hidden mt-8 hidden">
-            <div class="flex flex-col gap-4">
-                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">首页</a>
-                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">分类</a>
-                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">关于</a>
+        <div id="mobileMenu" class="md:hidden pb-5 pt-2 hidden border-t border-outline-variant">
+            <div class="flex flex-col gap-2">
+                <a href="index.html" class="text-sm text-on-surface-variant py-2">首页</a>
+                <a href="categories.html" class="text-sm text-on-surface-variant py-2">分类</a>
+                <a href="about.html" class="text-sm text-on-surface-variant py-2">关于</a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-6" id="postContent">
+    <main class="max-w-5xl mx-auto px-6 pt-12" id="postContent">
         <!--
           Each post is pre-rendered directly in the HTML so search engine
           crawlers can index the full content. The correct post is shown
@@ -51,7 +57,7 @@
         <!-- ===== Post 9 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-9">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">生活随笔</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">生活随笔</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">阳光下的猫，从不追问意义</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -61,17 +67,17 @@
                     <span>4 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="阳光下的猫，从不追问意义" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/sunlight/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="阳光下的猫，从不追问意义" class="w-full h-full object-cover" src="https://picsum.photos/seed/sunlight/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">这世上大概有三种人：有钱人忙着享乐，把日子过成流光溢彩的盛宴；穷人忙着生计，光是应付柴米油盐便已耗尽气力。唯独夹在中间、上不去也下不来的我们，手里攥着一点不算充裕却也够喘口气的余暇，偏偏最爱在某个百无聊赖的午后，对着天花板思考起“人生的意义”。</p><p>可“意义”究竟是个什么东西？抓耳挠腮也想不出个所以然，便只好郑重其事地捧起一本大部头，妄图从前人的字里行间里打捞出一点生命的真谛。结果书页翻了半天，墨迹浮在纸面上，一个字也啃不进去。手却诚实得很，不知什么时候已经摸过了手机。指尖一划，短视频里的喧嚣扑面而来，竟看得津津有味。直到屏幕暗下去，屋子里重新安静下来，从这片碎片化的欢愉里猛然抽身时，心里头才泛起一阵细密的恐慌——仿佛从小到大，背后总有一股无形的力量，正不轻不重地刺挠着你的脊梁骨。</p><p>那股力量，很像许三多念叨过的那句近乎魔咒的话：“好好活就是干有意义的事，有意义的事就是好好活。”</p><p>听起来多朴素，多磊落。可不知道从哪一天起，这句话悄悄变成了一把冰冷的尺子，悬在每一个普通人的头顶。于是我们埋头苦读，为了换取一个“有意义”的未来；我们伏案加班，为了攒出一份“有意义”的履历；我们推杯换盏、经营人脉，为了撑起一个“有意义”的人生格局。“意义”被镀上了一层金边，锻造成一枚沉甸甸的勋章，似乎只有把它别在胸前，才配得上向世界宣告一声“我没有虚度光阴”。</p><p>只是偶尔停下脚步，看着玻璃窗里自己疲惫的倒影，也忍不住想问一句：这枚勋章究竟长什么样？它的样式是谁画的图纸？又是谁坐在高台上，握着颁发的资格？</p><p>别人口中的意义，往往带着响亮的回音。它是一张张装裱起来的奖状，是一次次步步高升的职位，是站在聚光灯下时，四面八方涌来的雷鸣掌声。这些当然都很好，光鲜体面，像一双擦得锃亮的皮鞋。可鞋子穿在脚上，究竟是合脚轻快，还是磨得脚后跟生疼，终究只有走路的人自己心里清楚。</p><p>若把那些宏大的布景统统撤去，<strong>意义这东西，其实本来就没有什么意义。</strong></p><p>真正能让人觉得活着还不错的，往往偏偏藏在那些最容易被忽视、甚至被冠以“无聊”的缝隙里。比如周末早晨不用听闹钟催命，睡到自然醒，在被窝里舒舒坦坦地伸一个漫长的懒腰，听见骨节发出轻微的脆响；比如某天傍晚忽然决定不再与体重秤较劲，索性把减肥的念头抛到脑后，认认真真地吃一顿滚烫的美食，任由香气和油脂在味蕾上放肆地跳动，吃饱之后满足地打一个不顾形象的嗝；又比如一场急雨过后推开窗，湿润的风卷着泥土和青草的微腥扑面而来，那一刻胸腔里涌满的清冽，比任何宏伟的蓝图都来得真切。</p><p>我们太习惯“利用”时间了。每一分钟都被切分成待办清单、效率指标和投入产出比，仿佛只要有一刻没有产出价值，便是犯了不可饶恕的罪过。可人毕竟不是精密运转的机器。如果所有的时光都被拿去“利用”，那真正属于我们自己的，还剩下多少呢？</p><p>倒不如学会珍视那些被定义成“浪费”的瞬间吧。<strong>那些不被计算、不被规划、不被赋予任何目的的空白，才是生活悄悄留给我们的喘息口。</strong> 可以什么都不做，只是发呆，任凭思绪像断了线的风筝一样走神；可以抬头看窗外的云慢慢聚拢又散开，脑子里空空荡荡，不为它强行赋予任何隐喻；也可以在雨天听雨滴敲打屋檐，不必感慨光阴易逝，仅仅是因为那声音实在很好听。这些时间不是被“利用”掉的，而是被我们堂堂正正地“浪费”掉的。</p><p>生命本来就苦短，何必非要给自己套上一副沉重的枷锁，去追赶一个连模样都看不清的虚影？</p><p>午后的阳光斜斜地挪过窗台，在地板上铺开一块暖融融的金黄。那只猫正蜷在光影里打盹，肚皮随着呼吸一起一伏，毛茸茸的身子晒得蓬松而温热。伸手顺着它的脊背轻轻摸过去，它甚至懒得睁眼，只是从喉咙深处滚出一阵细碎而安心的呼噜声。</p><p>它从来不思考什么是“意义”，也不焦虑这个下午是不是过得不够充实。它只是困了就睡，饿了就吃，有太阳就晒着，安安静静地活着。</p><p>就像此刻窗外晃动的树影，就像这半盏渐渐微凉的茶，也就像我随手写下的这一篇——没什么大道理，也并没有什么意义。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=慢生活">慢生活</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=意义">意义</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=猫">猫</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=慢生活">慢生活</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=意义">意义</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=猫">猫</a>
                 </div>
             </footer>
         </article>
@@ -79,7 +85,7 @@
         <!-- ===== Post 8 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-8">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">读书观影</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">读书观影</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">把风还给风，把自己还给自己</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -89,17 +95,17 @@
                     <span>4 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="把风还给风，把自己还给自己" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/treetops/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="把风还给风，把自己还给自己" class="w-full h-full object-cover" src="https://picsum.photos/seed/treetops/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">总有那么些时候，日子过得明明不算太糟，心里却像悬着一块没落地的石头。手机屏幕亮了又暗，对话框停留在安静的“已读”状态；或是某件微不足道的小事被无限放大，在脑海里反复推演，最后演变成一场漫长的自我审问。于是我们开始觉得，快乐好像是一件离自己很遥远的奢侈品，甚至急着怪罪自己——是不是我不够好，是不是我太敏感，才留不住那些想要留住的人和事？</p><p>直到在某个难得清闲的午后，翻开那本叫《随他们去》的书，才忽然觉得，心里紧绷了许久的那根弦，轻轻地松了一下。</p><p>很多内耗，其实都始于一瞬间的失控。外界丢过来一点风吹草动，情绪便像惊弓之鸟一样扑腾起来，杏仁核抢先接管了方向盘，催促着我们立刻反击、立刻辩解、立刻陷入焦虑的漩涡。可如果试着在那一刻踩一脚刹车，给自己留出短短五秒钟的空白呢？不过是五次心跳的时间，却足够让喧嚣的念头稍微沉淀，让理智重新走回台前。哪怕生活一时半会儿给不出宏大的答案，能从情绪的泥潭里抽身，转身去做一件手边的小事——甚至只是在闹钟响起时，干脆利落地掀开被子按时起床——其实就已经是一场了不起的胜利了。</p><p>成长里最难修的一门课，大约是承认自己的“无能为力”。我们太习惯把手伸得太长，想左右别人的喜怒，想修正爱人的步调，想在别人还没意识到跌倒之前，就冲上去扮演那个苦口婆心的拯救者。可成年人的世界里，没有人会因为被催促、被监督而真正改变；在一个人内心生出足够迫切的渴望之前，旁人所有的好意与担忧，落在对方眼里，往往只剩下压迫与指责。感情里也是如此。面对忽冷忽热、模棱两可的信号，我们总忍不住替对方找尽借口，甚至加倍投入，只为证明自己值得被爱。</p><p>其实不必的。与其在别人的反应里反复消耗，不如大大方方地松开手，在心里默念一句：随他们去。</p><p>不回消息，随他们去；发来一张“你是个好人”的礼貌退场券，随他们去；不听劝告、执意要走弯路，也随他们去。这并不是冷漠的逃避，而是终于看清了边界——哪些属于外界的风雨，哪些才属于自己的屋檐。就连曾经无话不谈的旧友渐渐走散，也大可不必耿耿于怀。成年人的友谊，本就维系在空间距离、时间节奏与精力状态这三个现实的坐标之上。毕业、迁徙、奔赴各自不同的人生阶段，只要其中一个变量悄然偏移，渐行渐远便成了必然的流向。不必追问为什么不再联系，承认相遇有时、别离有时，把温柔留给回忆，然后把目光收回来。</p><p>因为“随他们去”从来不是故事的终点，它只是为了腾出双手，迎来真正重要的下半场——“由我来”。</p><p>如果只是被动地放手，人很容易滑向孤独与自我怀疑。我们让别人按自己的本性行事，恰恰是为了借由他们的行动，看清他们真实的样子。看清之后，主动权就彻底回到了自己手里：由我来决定如何回应，由我来划定生活的边界，由我来挑选，把珍贵的时间与真心交付给哪些同频的人。不再为了迎合谁而踮起脚尖，也不再因为谁的冷落而贬低自己。把散落在外界的注意力一点点收拢，去流汗，去奔跑，去读几本拓宽视野的书，在日复一日的专注里，不动声色地把自己的日子修剪得舒展而丰盈。</p><p>窗外的天色慢慢沉静下来，风穿过树梢，吹向它该去的地方，谁也留不住它，也不必去留。</p><p>合上书时，脑海里忽然浮现出《基督山伯爵》里的那句话：“直至上帝向人揭示出未来之日之时，人类的一切智慧都包含在这五个字里——等待和希望。”</p><p>如果你此刻依然觉得快乐遥不可及，请别急着苛责自己。把风还给风，把别人的课题还给别人，然后安心地把自己还给自己。照顾好眼前的步履，带着一点耐心，一点微光，静静地等待，也热烈地希望。属于你的好天气，终会在路上与你重逢。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=读书">读书</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=内耗">内耗</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=边界">边界</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=读书">读书</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=内耗">内耗</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=边界">边界</a>
                 </div>
             </footer>
         </article>
@@ -107,7 +113,7 @@
         <!-- ===== Post 7 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-7">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">短篇故事</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">短篇故事</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">七年的分寸</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -117,17 +123,17 @@
                     <span>8 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="七年的分寸" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/lamplight/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="七年的分寸" class="w-full h-full object-cover" src="https://picsum.photos/seed/lamplight/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">深秋的雨下到第三天，门铃在晚上十点一刻响起。</p><p>陈屿不用看猫眼，就知道门外站着谁。拉开门，走廊声控灯昏黄的光落下来，照在林微湿透的肩头。她左手垂着一把收不拢的透明雨伞，雨水顺着伞尖滴在门口的防滑垫上，洇出一小片深色；右手小心翼翼护着一个牛皮纸袋，里面是城西老字号的糖炒栗子，隔着纸袋还能摸到微弱的余温。</p><p>“路过，顺便买的。”她抬起头，扯出一个很轻的笑，眼尾却藏着没来得及擦干净的红。</p><p>陈屿接过伞放进玄关的沥水桶，弯腰从鞋柜第二层拿出那双浅灰色的棉拖鞋——那是专门留给她的，一年大概穿四五次，每次穿完他都会洗净晒干，收在最顺手的位置。</p><p>“周铭？”陈屿转身去厨房烧水，声音平得像在问明天的天气。</p><p>客厅里安静了几秒，随后传来拖鞋踩在木地板上的轻响。林微把自己陷进布艺沙发里，抱住抱枕，声音闷闷的：“他下个月去新加坡，说不想耽误我。”</p><p>陈屿往两个白瓷杯里丢进几片生姜和红糖，沸水冲下去，辛辣又甜腻的热气瞬间模糊了他的眼镜片。他摘下眼镜擦了擦，端着杯子走出去，把其中一杯推到她面前。</p><p>他没有骂周铭，也没有说“那种人不值得”，更没有像多年前某个不自量力的夜晚那样，笨拙地想伸手替她擦掉眼泪。七年的时间足够教会一个人所有的分寸。在他们这段既非恋人、又比寻常朋友更近的关系里，有一条从未写进纸面、却比铁律更森严的边界：<strong>你可以做她的退路，可以接住她所有的狼狈，但绝不能趁虚而入，讨要她给不起的东西。</strong></p><p>那顿栗子吃得很慢。电视开着静音，放着一部黑白老电影，光影在客厅的墙面上明灭晃动。</p><p>陈屿记得很清楚，自己是什么时候彻底熄掉妄念的。大概是三年前的夏天，两人跟一群老同学去舟山看海。夜里退潮，沙滩上只剩他们俩。海风很大，吹乱了林微额前的碎发，她喝了两罐啤酒，脸颊微红，正指着远处的灯塔笑。陈屿鬼使神差地抬起手，想把那缕黏在她嘴角的头发拨开。</p><p>指尖还没碰到她的皮肤，林微的笑声就停了。</p><p>她没有躲得很剧烈，只是极轻微地往后仰了半寸，眼神在那一瞬间从松弛变得清明，甚至透出一丝不易察觉的惶恐。不到一秒，她又恢复了自然，顺手自己捋了捋头发，笑着拍拍他的胳膊说：“海风太粘人了，回去吧，明天还要赶早班船。”</p><p>就是那半寸的距离，让陈屿在喧嚣的潮声里彻底清醒。</p><p>他突然意识到，自己这些年的守候、细致入微的照料、随叫随到的耐心，在爱情的秤盘上其实一文不值。<strong>心动从来不是靠长久的亏欠换来的。</strong>倘若他非要逼着她把依赖错认成爱意，把习惯扭曲成深情，那不仅是对她的为难，更是对这七年体面最荒唐的践踏。</p><p>从那天起，陈屿成了一个极其合格的“好朋友”。</p><p>他不再在深夜发试探性的消息，不再对她的每一任男友流露出一丝多余的敌意，甚至在她搬家、换工作、发高烧的时候，都恰好把关心控制在“顺路”和“刚好有空”的刻度里。他把自己所有的情绪修剪得整整齐齐，不让一丝枝桠越过篱笆。</p><p>此刻，墙上的挂钟指过十一点半。电影演到尾声，林微大概是真的累极了，身体微微一倾，额头抵在了陈屿的肩膀上。</p><p>陈屿的脊背瞬间僵直。</p><p>她的头发带着雨水的凉意和淡淡的洗发水香气，呼吸很轻，隔着一层薄薄的针织衫，温热地透进他的皮肤里。客厅里静得能听见窗外雨滴敲打空调外机的声音，每一声都像是敲在他骤然加快的心跳上。</p><p>“陈屿，”林微闭着眼睛，声音低得几乎要融进夜色里，“你说，为什么我每次认真开始，最后都只剩一地鸡毛啊？”</p><p>陈屿垂下眼，看着茶几上已经凉透的姜茶，喉结动了动，没有说话。</p><p>林微顿了顿，忽然极轻地笑了一声，带着自嘲，又带着大病初愈般的疲惫：“有时候我真觉得，要不干脆别找什么轰轰烈烈了。你看我们俩，吵不起来，也散不掉，你连我吃栗子讨厌剥到一半碎掉都知道……要不以后咱俩凑合过算了？”</p><p>时间像是在那一刻被按下了暂停键。</p><p>陈屿的手原本搭在膝盖上，此时指节悄无声息地收紧，指甲深深掐进掌心。有一股极其冲动、极其灼热的念头猛地撞上他的喉咙——只要他现在偏过头，只要他伸手揽住她的肩，只要他说一句“好，我早就想这么说了”，哪怕只有今晚，哪怕她只是因为脆弱才口不择言，他就能短暂地拥有梦寐以求的答案。</p><p>他屏住呼吸，微微侧过一点目光。</p><p>电视屏幕微弱的蓝光照在林微脸上。她眼下的青黑很重，睫毛上还挂着一点未干的湿意，整个人像一只在暴雨里飞断了翅膀的鸟，此刻毫无防备地把全身的重量都交给了身旁这棵不会倒的树。</p><p>她不是在邀请他跨过雷池。她只是太累了，以为这里绝对安全，所以才敢肆无忌惮地开这样一个玩笑。</p><p>如果陈屿此刻当真了，那明天太阳升起的时候，愧疚和尴尬就会像藤蔓一样爬满他们之间的每一寸空隙。她会开始躲避他的目光，开始客气地拒绝他的接送，最后连那双浅灰色的棉拖鞋，也会彻底失去主人。</p><p>陈屿闭了闭眼，把胸口那阵尖锐的酸涩硬生生咽了回去。</p><p>他没有动，既没有拥抱她，也没有躲开，只是极自然地调整了一下坐姿，让肩膀的弧度更适合她靠着。几秒后，他用一贯漫不经心、带着点嫌弃的调侃语气开口：</p><p>“拉倒吧你。你冬天脚凉得像冰块，看电影还爱剧透，跟我凑合？过不了元旦咱俩就得上社会新闻。”</p><p>肩头的人明显松弛了下来。林微忍不住“噗嗤”一声笑出来，抬手不轻不重地捶了一下他的胳膊：“滚蛋，你才爱剧透。行吧，也就你嘴这么毒，还能让我这时候笑得出来。”</p><p>危机解除了。那条悬在深渊上的钢丝，又被陈屿稳稳地踩了回去。</p><p>凌晨一点，雨势渐小。林微在沙发上迷迷糊糊睡了一觉，醒来时精神好了很多。她去卫生间用冷水拍了拍脸，重新扎起头发，穿好风衣站在玄关换鞋。</p><p>陈屿照旧送她下楼，帮她叫好网约车。车灯刺破潮湿的夜雾停在路边，林微拉开车门前，回头看了他一眼，眼里已经恢复了大半神采。</p><p>“谢啦，陈屿。等过两天我缓过来了，请你吃日料。”</p><p>“行，记得选贵的那家。”陈屿双手插在居家服的口袋里，朝她挥了挥手，“到家发消息。”</p><p>黑色的轿车缓缓驶离，尾灯在湿漉漉的柏油路面上拉出两道猩红的倒影，很快拐过街角，消失不见。</p><p>陈屿在寒风里多站了一会儿，直到手机屏幕亮起，跳出她发来的一句“安全到家，晚安”，他才慢吞吞地回复了一个“好”字，转身走进空荡的楼道。</p><p>第二年开春的时候，林微换了新工作，也在新公司认识了一个做插画的男生。那男生性格明朗，会在她加班时捧着向日葵等在写字楼下，会因为她随口提了一句想看雪，就连夜买机票带她去哈尔滨。</p><p>四月底的一个周末，林微约陈屿在常去的咖啡馆碰面，顺便把新男友介绍给他。</p><p>阳光透过落地窗洒满桌面，林微低头搅拌着冰美式，嘴角是藏不住的雀跃，眉眼间那种被偏爱滋养出来的光彩，是陈屿在雨夜的姜茶和糖炒栗子里，无论如何也熬不出来的。</p><p>新男友礼貌地起身跟陈屿握手，笑着说：“经常听微微提起你，说你是她在这座城市里最靠谱的家人，以后还得请你多关照。”</p><p>陈屿稳稳地握住对方的手，眉眼舒展，笑得诚恳又大方：“她这人迷糊，平时多担待。要是欺负她，我可不答应。”</p><p>桌对面的林微弯起眼睛笑起来，在桌子底下轻轻碰了碰男友的手背。</p><p>聚会结束，陈屿站在咖啡馆门口，目送他们并肩走向街对面的地铁站。风吹起路边新抽芽的法国梧桐叶，林微忽然回过头，隔着熙攘的车流朝他用力挥了挥手，笑容明亮得像从未受过伤。</p><p>陈屿也抬起手，笑着挥回去。</p><p>直到那两个身影彻底汇入人群，他才慢慢放下手臂，转身往反方向走去。春日的风还有些凉，他把衣领竖高了些，心里奇异地一片平静。有些人注定只能站在岸上，看着自己爱的人扬帆远航。他守住了所有的边界，没说过一句越矩的疯话，也终于把她完整地、干干净净地，送回了属于她的阳光里。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=小说">小说</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=雨夜">雨夜</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=分寸">分寸</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=小说">小说</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=雨夜">雨夜</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=分寸">分寸</a>
                 </div>
             </footer>
         </article>
@@ -135,7 +141,7 @@
         <!-- ===== Post 1 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-1">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">生活随笔</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">生活随笔</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">把日子过得慢一点：我的日常小事清单</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -145,16 +151,16 @@
                     <span>12 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="把日子过得慢一点：我的日常小事清单" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/slowlife2026/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="把日子过得慢一点：我的日常小事清单" class="w-full h-full object-cover" src="https://picsum.photos/seed/slowlife2026/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">不知道从什么时候开始，我习惯给生活做减法。不再把日程排得满满当当，不再要求每一分钟都“有产出”，而是学着在普通的日子里，留一些空白给自己。这份小事清单就是这样慢慢攒下来的——它没有什么惊天动地的内容，却实实在在地让我的日子变得柔软起来。</p><h2>为什么想要慢下来</h2><p>有一阵子，我的生活被各种“应该”填满：应该更努力，应该更高效，应该利用好每一个碎片时间。结果就是人很累，心却很空。直到某个周末，我什么计划都没做，只是在窗边坐了一下午，看光影从桌子的这一头慢慢移到那一头，才发现原来“无所事事”也是一种需要练习的能力。</p><p>慢下来并不是躺平，而是有选择地把时间花在真正让自己舒服的事情上。想明白这一点之后，我开始留意那些能让内心安静下来的小瞬间，并且刻意地为它们留出位置。</p><ul class="space-y-2 mb-8 pl-6 list-disc"><li>清晨不急着看手机，先给自己泡一杯茶</li><li>傍晚出门走一走，不设定路线，也不戴耳机</li><li>每周至少做一顿需要“慢慢准备”的晚饭</li><li>睡前写下三件当天觉得不错的小事</li></ul><blockquote>“从前的日色变得慢，车，马，邮件都慢。”<br>—— 木心《从前慢》</blockquote><h3>清晨：留半小时给自己</h3><p>我不再一睁眼就摸手机，而是先烧水、泡茶，坐在窗边慢慢喝完。这半个小时什么都不做，只是让脑子慢慢醒过来。一天的状态，往往就是从这半小时开始变得不一样的。</p><h3>傍晚：一段没有目的的散步</h3><p>晚饭后出门走一走，不计算步数，也不听任何东西。看看谁家的花开了，闻闻哪家在做饭，听听小区里的猫叫。这些琐碎的观察，比任何“高效休息法”都更能让人放松。</p><h3>睡前：写下三件小事</h3><p>一本很普通的笔记本，每天睡前写三件当天让自己觉得“还不错”的小事。可能是一碗很好吃的面，可能是朋友发来的一句问候，也可能只是今天的天空特别好看。写下来，就好像把这一天认真地收好了。</p><h3>写在最后</h3><p>慢生活不是一种姿态，而是一种选择。它不会让日子突然变得精彩，却会让人在回望的时候，觉得每一天都有值得记住的地方。如果你最近也过得有些匆忙，不妨也从一件小事开始，试着把日子过得慢一点。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=慢生活">慢生活</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=日常">日常</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=慢生活">慢生活</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=日常">日常</a>
                 </div>
             </footer>
         </article>
@@ -162,7 +168,7 @@
         <!-- ===== Post 2 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-2">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">旅行手记</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">旅行手记</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">一个人的周末：去海边小镇发两天呆</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -172,17 +178,17 @@
                     <span>11 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="一个人的周末：去海边小镇发两天呆" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/seaside2026/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="一个人的周末：去海边小镇发两天呆" class="w-full h-full object-cover" src="https://picsum.photos/seed/seaside2026/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">周五晚上收拾背包的时候，我还没想好要去哪里。打开车票页面，看到一张周六早上出发、开往海边小镇的票，就顺手买了下来。没有攻略，没有同伴，甚至连天气都没有认真查——只是忽然很想去看一眼海。</p><h2>说走就走，也需要一点准备</h2><p>听起来很潇洒，但作为一个不太擅长“说走就走”的人，我还是在睡前花了十分钟，确认了几样不能不带的东西。一个人出门，行李越少越自在，但有几样东西缺了会让整趟旅行变得狼狈。</p><ul class="space-y-2 mb-8 pl-6 list-disc"><li>充电宝和一根足够长的充电线</li><li>一件防风的外套，海边的风比想象中硬</li><li>一双走得远路的鞋</li><li>一本可以随手翻的小书，用来打发等车的时间</li></ul><blockquote>“我到林中去，是因为我希望谨慎地生活，只面对生活最基本的事实。”<br>—— 梭罗《瓦尔登湖》</blockquote><h3>第一眼看到海</h3><p>到小镇的时候快到中午，我把行李放在民宿，就顺着路往海边走。转过一排矮房子，海忽然就出现在路的尽头——比照片里更灰一点，也更亮一点。风很大，吹得人睁不开眼，但我还是站在那里看了很久。</p><p>原来“看海”这件事，真的会让人安静下来。什么也不想，只是看着浪一层一层地推上来，又退回去。</p><h3>小镇的下午与傍晚</h3><p>下午沿着海边的小路走，路过几个晒渔网的院子、几只趴在门口睡觉的狗，还有一家门口摆着大盆的小店，盆里是刚上岸的海货。傍晚找了一家小馆子，点了一盘炒花蛤、一条清蒸鱼和一碗白米饭。老板娘问我是一个人来的吗，我说是，她就多送了我一小碟腌萝卜。</p><p>晚上坐在海堤上吹风，远处有零星的灯火。那天我睡得特别早，也特别好。</p><h3>回程</h3><p>周日中午坐上回程的车，背包里多了一袋路边买的橘子。两天里我一张照片都没有认真拍，但那些画面却记得很清楚：灰蓝色的海，很硬的风，腌萝卜的脆，和老板娘的笑。</p><h3>写在最后</h3><p>一个人的旅行并不孤独，反而有一种难得的自由：不用迁就谁的节奏，想在海边坐多久就坐多久。如果你也刚好有一个不知道怎么打发的周末，也许可以试试买一张去海边的票。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=一个人旅行">一个人旅行</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=海边">海边</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=周末出走">周末出走</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=一个人旅行">一个人旅行</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=海边">海边</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=周末出走">周末出走</a>
                 </div>
             </footer>
         </article>
@@ -190,7 +196,7 @@
         <!-- ===== Post 3 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-3">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">人间食味</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">人间食味</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">厨房新手的第一年：五道让我有成就感的家常菜</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -200,17 +206,17 @@
                     <span>3 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="厨房新手的第一年：五道让我有成就感的家常菜" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/kitchen2026/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="厨房新手的第一年：五道让我有成就感的家常菜" class="w-full h-full object-cover" src="https://picsum.photos/seed/kitchen2026/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">最初走进厨房，原因其实简单得很——外卖吃腻了。有天晚上，我对着桌上千篇一律的塑料餐盒发了会儿呆，心里突然冒出一个格外具体的念头：好想吃一碗自己煮的、热腾腾的面。就是从那碗冒着白气的面开始，我一点一点地，把冷清许久的厨房重新“捡”了回来。真正站到灶台前才发现，家常菜并没有想象中那样高不可攀，难的从来只是迈出第一步，以及在失手之后，还愿意坦然再来一次。苏轼在《浣溪沙》里写“人间有味是清欢”，大概说的就是这种朴素而妥帖的滋味吧。</p><p>我的灶台启蒙，和大多数人一样，是从一盘番茄炒蛋开始的。诀窍说穿了不过两桩：蛋液里兑进一点清水，下锅才会蓬松嫩滑；番茄得耐着性子先炒出沙、逼出酸甜的汁水，再把炒好的蛋滑进去裹匀。道理听着简单，真正动起手来，我还是前前后后炒糊过五回。直到第六次，红黄相间、油润喷香的成品终于落进盘里，那种笨拙又确凿的喜悦，竟让我开心了很久。有了这点底气，我又试着做了可乐鸡翅。把鸡翅煎到两面泛起焦香的金黄，倒进一罐可乐，添几片生姜、淋一勺生抽，转小火慢慢焖到汤汁浓稠发亮。这道几乎没有门槛却极撑场面的“硬菜”，悄悄教会了我一件事：生活里许多乍看厉害的东西，走近了拆解开来，其实并没有那么复杂。</p><p>后来我才慢慢懂得，越是看似平淡的菜，越考验手上的分寸。比如一盘清炒时蔬，讲究的是旺火快炒，油温要足，动作要利落，直到临出锅前才撒盐，才能留住那份翠绿与脆嫩。学会炒青菜之后，我家的餐桌上总算有了鲜活的绿意，不再是外卖盒里单调的重油与红汤。而真正让我体会到“下厨的分量”的，是第一次炖红烧肉。整整两个小时，我几乎一直守在灶台边，按捺不住好奇，期间掀了不下二十次锅盖，眼看着肉块在咕嘟声里一点点染上琥珀般的酱色。出锅尝了一口，其实稍微偏咸了些，可那种“花了一整个下午，认真守候一锅食物”的踏实与满足，是任何一份配送准时的外卖都给不了的。</p><p>比起需要紧盯火候的炒菜，汤大概是厨房里最宽容的存在。无论是冬瓜排骨、番茄牛腩，还是清甜的玉米胡萝卜，都不必寸步不离地翻动，只需把备好的食材妥帖放进锅里，剩下的，时间会替你慢慢成全。每逢周末的午后，小火慢炖上一锅汤，听着锅盖边缘传出细碎的咕嘟声，氤氲的香气一点点漫过客厅，整间屋子都跟着暖和起来。</p><p>下厨久了，越发觉得做饭是一件极其诚实的事。你投入了多少心思与耐心，舌尖上的味道都会如实相告。它也悄悄教会我慢下来——洗菜时水流拂过指尖，切菜时刀锋落在砧板上发出清脆的声响，或是静静等着一锅清水烧开，这些从前以为琐碎无聊的步骤，如今反倒成了把人从紧绷日常里抽离出来的温柔休息。厨房里的道理，细想起来也和过日子相通：不必贪多，先安安稳稳把一道菜做顺手，再去学下一道；放盐时手下留些余地，淡了随时能补，咸了却难回头；失败更是再寻常不过的事，炒糊了就痛快刷锅，重新来过便是。而当手艺渐渐稳当，习惯性地多盛出一碗饭、多炒出一份菜分给身边的人，才发现原来这也是表达关心最不动声色的方式。</p><p>如今，厨房对我来说早已不只是做饭的地方，更像是一天奔波之后，最让人松弛的角落。如果你也还对着手机里的外卖界面犹豫不决，不妨就在今晚，切两颗番茄，打两个鸡蛋，试着为自己点亮灶火吧。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=做饭">做饭</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=家常菜">家常菜</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=厨房新手">厨房新手</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=做饭">做饭</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=家常菜">家常菜</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=厨房新手">厨房新手</a>
                 </div>
             </footer>
         </article>
@@ -218,7 +224,7 @@
         <!-- ===== Post 4 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-4">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">读书观影</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">读书观影</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">最近读完的三本书，和一部想二刷的电影</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -228,17 +234,17 @@
                     <span>9 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="最近读完的三本书，和一部想二刷的电影" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/books2026/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="最近读完的三本书，和一部想二刷的电影" class="w-full h-full object-cover" src="https://picsum.photos/seed/books2026/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">入秋以后，天黑得越来越早，我也顺势把睡前刷手机的时间，换成了看几页书。不知不觉，这个秋天已经读完了好几本。这篇文章想分享其中印象最深的三本书，以及一部看完之后让我在沙发上坐了很久的电影。</p><h2>三本书</h2><h3>《人间草木》—— 汪曾祺</h3><p>这是一本很适合在睡前读的散文集。汪曾祺写花草、写果子、写各地的小吃，文字很淡，读起来却有一种说不出的松弛感。每次看不了几页，人就跟着慢了下来。</p><h3>《活着》—— 余华</h3><p>很早之前就听说过这本书，却一直没敢翻开。真正读完的那个晚上，我在被子里发了很久的呆。福贵的一生经历了太多苦难，但余华的笔调始终很平静，正是这种平静让人格外难受，也格外难忘。</p><blockquote>“人是为活着本身而活着的，而不是为了活着之外的任何事物所活着。”<br>—— 余华《活着》</blockquote><h3>《被讨厌的勇气》—— 岸见一郎、古贺史健</h3><p>这本书以一位哲人和一位青年对话的形式，介绍了阿德勒心理学。它最触动我的一个观点是：一切的烦恼都来自人际关系，而我们随时都可以选择用自己的方式去生活。虽然不一定全部认同，但读完后确实觉得轻松了一些。</p><h2>一部电影</h2><h3>《海街日记》</h3><p>是枝裕和的电影，讲的是镰仓一栋老房子里四姐妹的日常。没有激烈的冲突，只有梅酒、烟花、海边和一日三餐。看完之后我很久没有说话，心里却暖暖的——原来平凡的生活本身，就足够成为一部电影。</p><h3>写在最后</h3><p>读书和看电影，对我来说都是一种“把自己放出去再收回来”的过程。跟着别人的人生走一遭，回来之后再看看自己的日子，常常会有不一样的感觉。如果你最近也读到了什么好书，欢迎来和我分享。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=阅读">阅读</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=电影">电影</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=书单">书单</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=阅读">阅读</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=电影">电影</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=书单">书单</a>
                 </div>
             </footer>
         </article>
@@ -246,7 +252,7 @@
         <!-- ===== Post 5 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-5">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">生活随笔</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">生活随笔</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">我为什么开始写博客：想把生活认真地记下来</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -256,16 +262,16 @@
                     <span>8 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="我为什么开始写博客：想把生活认真地记下来" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/writing2026/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="我为什么开始写博客：想把生活认真地记下来" class="w-full h-full object-cover" src="https://picsum.photos/seed/writing2026/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">前几天整理旧物，翻出一个很多年前的日记本。里面记着一些当时觉得天大的事：一次没考好的测验，一场没说出口的道歉，一顿和朋友吃到深夜的火锅。看着那些字，我才发现很多事我已经完全想不起来了——如果不是这个本子，它们就好像从来没有发生过。</p><h2>记忆是不可靠的</h2><p>我们总以为重要的瞬间会自动留在脑子里，但事实是，记忆会一点点褪色，最后只剩下模糊的轮廓。而那些当时觉得无关紧要的细节——某个下午的光线、某句话的语气、某种食物的味道——恰恰是回忆里最珍贵的部分，却也最先消失。</p><p>写下来，是对抗遗忘最笨、也最有效的办法。</p><blockquote>“未经审视的生活，不值得过。”<br>—— 苏格拉底</blockquote><h3>写博客，而不是发朋友圈</h3><p>社交平台当然更方便，但那里的文字更像是说给别人听的，过几天就被新的信息淹没了。而博客更像是一个属于自己的房间，可以把想法慢慢地、完整地写下来，不用赶时间，也不用在意有没有人点赞。多年以后回头看，它还在那里。</p><ul class="space-y-2 mb-6 pl-6 list-disc"><li>写给自己：梳理思绪，把模糊的感受变成清晰的文字</li><li>写给未来：给多年后的自己留一份可以翻阅的记录</li><li>写给同路人：如果恰好有人因为某篇文章感到共鸣，那就更好了</li></ul><h3>这里会写些什么</h3><p>没有宏大的主题，就是生活本身：日常里的碎碎念，偶尔一个人出去走走的旅途，厨房里的烟火气，还有一些书和电影带来的触动。它们都不算什么大事，但拼在一起，就是一段真实的生活。</p><h3>写在最后</h3><p>重新开始写博客，不是为了成为谁，只是为了认真地把自己的日子记下来。如果你也有想要记录的东西，希望这里能给你一点点开始的勇气。</p>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=写作">写作</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=记录">记录</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=写作">写作</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=记录">记录</a>
                 </div>
             </footer>
         </article>
@@ -273,7 +279,7 @@
         <!-- ===== Post 6 ===== -->
         <article class="post-instance flex flex-col items-center mb-20" id="post-6">
             <header class="w-full mb-16 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">旅行手记</div>
+                <div class="inline-block mb-5 px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">旅行手记</div>
                 <h1 class="font-headline text-4xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">在熟悉的城市里散步：一次没有目的地的 City Walk</h1>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
                     <span class="font-medium text-on-surface">作者：陈默</span>
@@ -283,17 +289,17 @@
                     <span>9 分钟阅读</span>
                 </div>
             </header>
-            <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                <img alt="在熟悉的城市里散步：一次没有目的地的 City Walk" class="w-full h-full object-cover grayscale" src="https://picsum.photos/seed/citywalk2026/1600/900">
+            <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                <img alt="在熟悉的城市里散步：一次没有目的地的 City Walk" class="w-full h-full object-cover" src="https://picsum.photos/seed/citywalk2026/1600/900">
             </div>
             <section class="article-measure mx-auto prose prose-neutral">
                 <p class="font-body text-xl leading-relaxed mb-8 first-letter:text-7xl first-letter:font-headline first-letter:mr-3 first-letter:float-left first-letter:text-on-background">周六早上醒来，天气很好，不想待在家里，却也不知道去哪里。于是我做了一个小小的决定：不带目的地出门，随便坐上一班公交，看到想下车的站就下来，然后走路回家。</p><h2>没有路线的路线</h2><p>最后我在一个名字听过很多次、却从没去过的站下了车。下车之后沿着老街慢慢走，路过一家开了很多年的早点铺、一个摆着藤椅的小院子、一面爬满了藤的墙。这些画面如果是在别的城市，我会举着手机拍个不停，在自己家里，却从来没有认真看过。</p><blockquote>我们总是向往远方的风景，却常常忘了脚下的城市，也值得被好好地看一遍。</blockquote><h3>老街巷</h3><p>老街不宽，两边是上了年纪的房子，一楼的窗户里探出几盆花。有位老爷爷坐在门口读报，看见我经过还点了点头。巷子深处有一家旧书店，门口的纸箱里全是几块钱一本的旧书，我蹲在那里翻了半个小时，最后带走了一本旧诗集。</p><h3>菜市场</h3><p>走到一半，我被一阵香味引进了菜市场。周六上午的菜市场是城市里最有活力的地方：吆喝声、讨价还价声、剁肉声混在一起，每种颜色都很鲜艳。我买了一袋刚出锅的糖炒栗子，边走边吃，烫得直换手。</p><h3>一家没进过的咖啡店</h3><p>回程的路上，路过一家开在巷子口的小咖啡店，就进去坐了坐。店里只有两张桌子，老板在看书，没有人说话。窗外是来来往往的人，我什么也没做，只是坐了一会儿，却觉得这个下午格外踏实。</p><h3>写在最后</h3><p>这次散步一共走了三个多小时，没有去任何“景点”，却比我很多次专程出游都更开心。原来旅行不一定需要出发去远方，有时候只需要换一种眼光，看看自己每天生活的城市。</p><ul class="space-y-2 mb-6 pl-6 list-disc"><li>不带耳机，让耳朵也参与散步</li><li>看到好奇的巷子就拐进去，迷路也是乐趣</li><li>带一点现金，老店可能不支持扫码</li><li>累了就找地方坐下来，不必赶路</li></ul>
             </section>
             <footer class="article-measure mx-auto mt-16 pt-12 border-t border-outline-variant/20 w-full">
                 <div class="flex flex-wrap gap-4">
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=散步">散步</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=City Walk">City Walk</a>
-                    <a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=周末出走">周末出走</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=散步">散步</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=City Walk">City Walk</a>
+                    <a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=周末出走">周末出走</a>
                 </div>
             </footer>
         </article>
@@ -312,8 +318,8 @@
                         <span data-field="readTime"></span>
                     </div>
                 </header>
-                <div class="w-full mb-16 bg-surface-container-low aspect-[16/9] overflow-hidden">
-                    <img alt="" class="w-full h-full object-cover grayscale" data-field="image" src="">
+                <div class="w-full mb-14 gallery-img-wrap aspect-[16/9]">
+                    <img alt="" class="w-full h-full object-cover" data-field="image" src="">
                 </div>
                 <section class="article-measure mx-auto prose prose-neutral">
                     <div data-field="body"></div>
@@ -331,16 +337,16 @@
         </section>
     </main>
 
-    <footer class="w-full py-16 px-6 mt-16 bg-surface">
-        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60">
-            <div class="font-body text-xs tracking-tighter text-primary mb-8 md:mb-0">
-                &copy; 2026 The Silent Curator. All rights reserved.
+    <footer class="w-full py-10 px-6 mt-16 border-t border-outline-variant bg-surface">
+        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full text-on-surface-variant">
+            <div class="font-body text-xs mb-6 md:mb-0">
+                © 2026 The Silent Curator. All rights reserved.
             </div>
-            <div class="flex gap-8">
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">小红书</a>
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">B站</a>
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">RSS</a>
-                <button id="ownerEntry" aria-label="管理入口" title="管理入口" class="font-body text-xs tracking-tighter text-primary hover:text-on-surface transition-colors duration-200 leading-none"><span class="material-symbols-outlined text-sm align-middle">lock</span></button>
+            <div class="flex items-center gap-6">
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">小红书</a>
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">B站</a>
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">RSS</a>
+                <button id="ownerEntry" aria-label="管理入口" title="管理入口" class="text-xs hover:text-on-surface transition-colors leading-none"><span class="material-symbols-outlined text-sm align-middle">lock</span></button>
             </div>
         </div>
     </footer>

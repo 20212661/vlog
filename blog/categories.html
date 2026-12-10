@@ -5,83 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文章分类 - The Silent Curator</title>
     <meta name="description" content="The Silent Curator - 按主题浏览生活随笔、旅行手记、人间食味与读书观影。">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
 </head>
 <body class="font-body selection:bg-primary-container selection:text-on-primary-container">
-    <header class="w-full top-0 px-6 py-10 bg-surface sticky z-50 backdrop-blur-md bg-surface/90">
-        <nav class="flex justify-between items-baseline max-w-5xl mx-auto w-full">
-            <a href="index.html" class="text-2xl font-bold font-headline text-on-surface">The Silent Curator</a>
-            <div class="hidden md:flex gap-8 items-center">
+    <header class="w-full top-0 px-6 sticky z-50 backdrop-blur-md bg-surface/85 border-b border-outline-variant">
+        <nav class="flex justify-between items-center h-16 max-w-5xl mx-auto w-full">
+            <a href="index.html" class="text-[15px] font-medium tracking-tight text-on-surface hover:opacity-70 transition-opacity">The Silent Curator</a>
+            <div class="hidden md:flex gap-6 items-center">
+                <a href="index.html" class="text-[13px] text-on-surface-variant hover:text-on-surface transition-colors">首页</a>
+                <a href="categories.html" class="text-[13px] font-medium text-on-surface transition-opacity">分类</a>
+                <a href="about.html" class="text-[13px] text-on-surface-variant hover:text-on-surface transition-colors">关于</a>
+                <div class="flex items-center gap-1 pl-4 border-l border-outline-variant">
+                    <div class="theme-toggle-container"></div>
+                    <button id="searchToggle" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" aria-label="搜索">
+                        <span class="material-symbols-outlined" style="font-size:20px">search</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex md:hidden items-center gap-2">
                 <div class="theme-toggle-container"></div>
-                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">首页</a>
-                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold border-b border-primary transition-colors duration-300">分类</a>
-                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">关于</a>
-                <button id="searchToggle" class="p-2 hover:bg-surface-container-low transition-colors" aria-label="搜索">
-                    <span class="material-symbols-outlined">search</span>
+                <button id="mobileMenuToggle" class="p-2 rounded-full hover:bg-surface-container-low" aria-label="菜单">
+                    <span class="material-symbols-outlined">menu</span>
                 </button>
             </div>
-            <button id="mobileMenuToggle" class="md:hidden p-2" aria-label="菜单">
-                <span class="material-symbols-outlined">menu</span>
-            </button>
         </nav>
-        <div id="searchBar" class="max-w-5xl mx-auto mt-8 hidden">
+        <div id="searchBar" class="max-w-5xl mx-auto pb-5 pt-2 hidden">
             <div class="relative">
-                <span class="absolute left-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
-                <input type="text" id="searchInput" placeholder="搜索全站文章..." class="w-full pl-10 pr-4 py-3 bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-0 font-body placeholder:text-outline-variant/60">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant" style="font-size:20px">search</span>
+                <input type="text" id="searchInput" placeholder="搜索全站文章标题、内容、分类、标签..." class="w-full pl-11 pr-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant focus:outline-none focus:border-on-surface font-body text-sm placeholder:text-on-surface-variant/60">
             </div>
-            <div id="searchResults" class="mt-4 bg-surface-container-lowest shadow-lg max-h-96 overflow-y-auto hidden">
-            </div>
+            <div id="searchResults" class="hidden mt-3 rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 max-h-96 overflow-y-auto"></div>
         </div>
-        <div id="mobileMenu" class="md:hidden mt-8 hidden">
-            <div class="flex flex-col gap-4">
-                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">首页</a>
-                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold py-2">分类</a>
-                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">关于</a>
+        <div id="mobileMenu" class="md:hidden pb-5 pt-2 hidden border-t border-outline-variant">
+            <div class="flex flex-col gap-2">
+                <a href="index.html" class="text-sm text-on-surface-variant py-2">首页</a>
+                <a href="categories.html" class="text-sm font-medium text-on-surface py-2">分类</a>
+                <a href="about.html" class="text-sm text-on-surface-variant py-2">关于</a>
             </div>
         </div>
     </header>
 
     <main class="max-w-5xl mx-auto px-6">
-        <section class="mb-20">
-            <div class="mb-6 text-center">
-                <h1 class="font-headline text-5xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">
-                    文章分类
-                </h1>
-                <p class="font-body text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-                    按主题翻一翻，看看有没有你感兴趣的内容
-                </p>
-            </div>
+        <section class="pt-14 pb-12 max-w-2xl">
+            <p class="text-xs tracking-[0.16em] uppercase text-on-surface-variant mb-4">Categories &amp; Tags</p>
+            <h1 class="font-headline text-3xl md:text-5xl font-medium leading-tight mb-4 tracking-tight text-on-background">
+                文章分类
+            </h1>
+            <p class="font-body text-base text-on-surface-variant leading-relaxed">
+                按主题翻一翻，看看有没有你感兴趣的内容。
+            </p>
         </section>
 
         <section class="mb-24">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="categoryGrid">
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group active" data-category="all">
+                <a href="#" class="category-card rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group active" data-category="all">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">全部文章</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">查看所有主题的文章内容</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="生活随笔">
+                <a href="#" class="category-card rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group" data-category="生活随笔">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">生活随笔</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">日常里的碎碎念，成长、心情与生活点滴</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="旅行手记">
+                <a href="#" class="category-card rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group" data-category="旅行手记">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">旅行手记</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">走过的城市、看过的风景，和路上遇到的人</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="人间食味">
+                <a href="#" class="category-card rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group" data-category="人间食味">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">人间食味</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">厨房里的尝试、街角的小店，和记忆里的味道</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="读书观影">
+                <a href="#" class="category-card rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group" data-category="读书观影">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">读书观影</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">一本书、一部电影带来的触动与思考</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
                 </a>
-                <a href="#" class="category-card bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group" data-category="短篇故事">
+                <a href="#" class="category-card rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group" data-category="短篇故事">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">短篇故事</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">虚构的人物，和一些没能说出口的话</p>
                     <span class="font-label text-xs text-primary cat-count">0 篇文章</span>
@@ -103,16 +106,16 @@
         </section>
     </main>
 
-    <footer class="w-full py-16 px-6 mt-16 bg-surface">
-        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60">
-            <div class="font-body text-xs tracking-tighter text-primary mb-8 md:mb-0">
+    <footer class="w-full py-10 px-6 mt-16 border-t border-outline-variant bg-surface">
+        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full text-on-surface-variant">
+            <div class="font-body text-xs mb-6 md:mb-0">
                 © 2026 The Silent Curator. All rights reserved.
             </div>
-            <div class="flex gap-8">
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">小红书</a>
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">B站</a>
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">RSS</a>
-                <button id="ownerEntry" aria-label="管理入口" title="管理入口" class="font-body text-xs tracking-tighter text-primary hover:text-on-surface transition-colors duration-200 leading-none"><span class="material-symbols-outlined text-sm align-middle">lock</span></button>
+            <div class="flex items-center gap-6">
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">小红书</a>
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">B站</a>
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">RSS</a>
+                <button id="ownerEntry" aria-label="管理入口" title="管理入口" class="text-xs hover:text-on-surface transition-colors leading-none"><span class="material-symbols-outlined text-sm align-middle">lock</span></button>
             </div>
         </div>
     </footer>
@@ -137,14 +140,14 @@
         var tagContainer = document.getElementById('tagContainer');
         if (tagContainer) {
             var allBtn = document.createElement('button');
-            allBtn.className = 'tag-btn px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors tag-active';
+            allBtn.className = 'tag-btn px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors tag-active';
             allBtn.dataset.tag = 'all';
             allBtn.textContent = '全部';
             tagContainer.appendChild(allBtn);
 
             Object.keys(tags).forEach(function(tag) {
                 var btn = document.createElement('button');
-                btn.className = 'tag-btn px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors';
+                btn.className = 'tag-btn px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors';
                 btn.dataset.tag = tag;
                 btn.textContent = tag;
                 tagContainer.appendChild(btn);

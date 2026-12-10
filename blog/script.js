@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initSearch();
   initBackToTop();
   initOwnerGate();
+  initReadingProgress();
 });
 
 // ===== Dark Mode Toggle =====
@@ -161,7 +162,7 @@ function initPostPage() {
   if (tagsEl) {
     tagsEl.innerHTML = '';
     post.tags.forEach(function(tag) {
-      tagsEl.innerHTML += '<a class="px-4 py-2 bg-surface-container-low text-xs font-label uppercase tracking-widest hover:bg-surface-container-high transition-colors" href="categories.html?tag=' + encodeURIComponent(tag) + '">' + tag + '</a>';
+      tagsEl.innerHTML += '<a class="px-4 py-1.5 rounded-full bg-surface-container-low text-xs font-label tracking-wide hover:bg-surface-container-high transition-colors" href="categories.html?tag=' + encodeURIComponent(tag) + '">' + tag + '</a>';
     });
   }
 
@@ -184,8 +185,8 @@ function renderRelatedPosts(container, posts) {
   if (section) section.classList.toggle('hidden', posts.length === 0);
   posts.forEach(function(post) {
     container.innerHTML +=
-      '<a href="post.html?id=' + post.id + '" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">' +
-        '<div class="inline-block mb-4 px-3 py-1 bg-surface text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">' + post.category + '</div>' +
+      '<a href="post.html?id=' + post.id + '" class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group">' +
+        '<div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface text-on-surface-variant font-label text-xs tracking-wide">' + post.category + '</div>' +
         '<h3 class="font-headline text-xl mb-4 group-hover:translate-x-1 transition-transform duration-300">' + post.title + '</h3>' +
         '<p class="font-body text-sm text-on-surface-variant mb-4 line-clamp-2">' + post.excerpt + '</p>' +
         '<span class="font-label text-xs text-primary">' + post.readTime + '</span>' +
@@ -297,11 +298,11 @@ function renderFilteredArticles() {
     article.className = 'group block';
     article.innerHTML =
       '<article class="flex flex-col md:flex-row gap-8">' +
-        '<div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">' +
-          '<img src="' + post.image + '" alt="' + post.title + '" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">' +
+        '<div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">' +
+          '<img src="' + post.image + '" alt="' + post.title + '" class="w-full h-full object-cover">' +
         '</div>' +
         '<div class="md:w-2/3">' +
-          '<div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">' + post.category + '</div>' +
+          '<div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">' + post.category + '</div>' +
           '<h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">' + post.title + '</h3>' +
           '<p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">' + post.excerpt + '</p>' +
           '<div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">' +
@@ -500,4 +501,13 @@ function openOwnerGate(required) {
   }
 
   input.focus();
+}
+function initReadingProgress() {
+  var bar = document.getElementById('readProgress');
+  if (!bar) return;
+  window.addEventListener('scroll', function() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    bar.style.width = pct + '%';
+  }, { passive: true });
 }

@@ -5,63 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Silent Curator - 个人分享博客</title>
     <meta name="description" content="The Silent Curator - 一个记录生活、旅行、美食与阅读的个人分享博客">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Work+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
 </head>
 <body class="font-body selection:bg-primary-container selection:text-on-primary-container">
-    <header class="w-full top-0 px-6 py-10 bg-surface sticky z-50 backdrop-blur-md bg-surface/90">
-        <nav class="flex justify-between items-baseline max-w-5xl mx-auto w-full">
-            <a href="index.html" class="text-2xl font-bold font-headline text-on-surface">The Silent Curator</a>
-            <div class="hidden md:flex gap-8 items-center">
+    <header class="w-full top-0 px-6 sticky z-50 backdrop-blur-md bg-surface/85 border-b border-outline-variant">
+        <nav class="flex justify-between items-center h-16 max-w-5xl mx-auto w-full">
+            <a href="index.html" class="text-[15px] font-medium tracking-tight text-on-surface hover:opacity-70 transition-opacity">The Silent Curator</a>
+            <div class="hidden md:flex gap-6 items-center">
+                <a href="index.html" class="text-[13px] font-medium text-on-surface transition-opacity">首页</a>
+                <a href="categories.html" class="text-[13px] text-on-surface-variant hover:text-on-surface transition-colors">分类</a>
+                <a href="about.html" class="text-[13px] text-on-surface-variant hover:text-on-surface transition-colors">关于</a>
+                <div class="flex items-center gap-1 pl-4 border-l border-outline-variant">
+                    <div class="theme-toggle-container"></div>
+                    <button id="searchToggle" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" aria-label="搜索">
+                        <span class="material-symbols-outlined" style="font-size:20px">search</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex md:hidden items-center gap-2">
                 <div class="theme-toggle-container"></div>
-                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold border-b border-primary transition-colors duration-300">首页</a>
-                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">分类</a>
-                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary hover:text-on-surface transition-colors duration-300">关于</a>
-                <button id="searchToggle" class="p-2 hover:bg-surface-container-low transition-colors" aria-label="搜索">
-                    <span class="material-symbols-outlined">search</span>
+                <button id="mobileMenuToggle" class="p-2 rounded-full hover:bg-surface-container-low" aria-label="菜单">
+                    <span class="material-symbols-outlined">menu</span>
                 </button>
             </div>
-            <button id="mobileMenuToggle" class="md:hidden p-2" aria-label="菜单">
-                <span class="material-symbols-outlined">menu</span>
-            </button>
         </nav>
-        <div id="searchBar" class="max-w-5xl mx-auto mt-8 hidden">
+        <div id="searchBar" class="max-w-5xl mx-auto pb-5 pt-2 hidden">
             <div class="relative">
-                <span class="absolute left-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
-                <input type="text" id="searchInput" placeholder="搜索全站文章标题、内容、分类、标签..." class="w-full pl-10 pr-4 py-3 bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary px-0 font-body placeholder:text-outline-variant/60">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant" style="font-size:20px">search</span>
+                <input type="text" id="searchInput" placeholder="搜索全站文章标题、内容、分类、标签..." class="w-full pl-11 pr-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant focus:outline-none focus:border-on-surface font-body text-sm placeholder:text-on-surface-variant/60">
             </div>
-            <div id="searchResults" class="hidden mt-4 bg-surface-container-lowest p-6 max-h-96 overflow-y-auto"></div>
+            <div id="searchResults" class="hidden mt-3 rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 max-h-96 overflow-y-auto"></div>
         </div>
-        <div id="mobileMenu" class="md:hidden mt-8 hidden">
-            <div class="flex flex-col gap-4">
-                <a href="index.html" class="font-headline uppercase tracking-widest text-sm text-on-surface font-bold py-2">首页</a>
-                <a href="categories.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">分类</a>
-                <a href="about.html" class="font-headline uppercase tracking-widest text-sm text-primary py-2">关于</a>
+        <div id="mobileMenu" class="md:hidden pb-5 pt-2 hidden border-t border-outline-variant">
+            <div class="flex flex-col gap-2">
+                <a href="index.html" class="text-sm font-medium text-on-surface py-2">首页</a>
+                <a href="categories.html" class="text-sm text-on-surface-variant py-2">分类</a>
+                <a href="about.html" class="text-sm text-on-surface-variant py-2">关于</a>
             </div>
         </div>
     </header>
 
     <main class="max-w-5xl mx-auto px-6">
-        <section class="mb-20">
-            <div class="mb-6 text-center">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">
-                    记录生活里的小事
-                </div>
-                <h1 class="font-headline text-5xl md:text-6xl leading-tight mb-8 tracking-tight text-on-background max-w-4xl mx-auto">
-                    把日子慢慢地过，认真地记
-                </h1>
-                <p class="font-body text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-                    这里是我的小小分享角落：日常的碎碎念、旅途的风景、厨房里的烟火，还有书页和银幕带来的触动。
-                </p>
-            </div>
+        <section class="pt-14 pb-16 max-w-2xl">
+            <p class="text-xs tracking-[0.16em] uppercase text-on-surface-variant mb-4">Personal Journal · 2026</p>
+            <h1 class="font-headline text-3xl md:text-5xl font-medium leading-[1.24] mb-5 tracking-tight text-on-background">
+                把日子慢慢地过，<br>认真地记。
+            </h1>
+            <p class="font-body text-base md:text-lg text-on-surface-variant leading-relaxed">
+                这里是我的小小分享角落：日常的碎碎念、旅途的风景、厨房里的烟火，还有书页和银幕带来的触动。
+            </p>
         </section>
 
         <section class="mb-24">
             <div class="mb-8">
                 <h2 class="font-headline text-2xl text-on-surface">精选文章</h2>
             </div>
-            <a href="post.html?id=1" class="block bg-surface-container-low p-8 md:p-12 hover:bg-surface-container-lowest transition-colors duration-500 group">
-                <div class="inline-block mb-6 px-4 py-1 bg-surface text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">
+            <a href="post.html?id=1" class="block rounded-2xl border border-outline-variant bg-surface-container-low/60 p-8 md:p-10 hover:bg-surface-container-low transition-colors duration-300 group">
+                <div class="inline-block mb-4 px-3 py-1 rounded-full bg-surface text-on-surface-variant font-label text-xs tracking-wide">
                     生活随笔
                 </div>
                 <h3 class="font-headline text-3xl md:text-4xl mb-6 leading-tight group-hover:translate-x-1 transition-transform duration-300">把日子过得慢一点：我的日常小事清单</h3>
@@ -86,11 +87,11 @@
                 <!-- Post 9 -->
                 <a href="post.html?id=9" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/sunlight/1600/900" alt="阳光下的猫，从不追问意义" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/sunlight/1600/900" alt="阳光下的猫，从不追问意义" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">生活随笔</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">生活随笔</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">阳光下的猫，从不追问意义</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">真正能让人觉得活着还不错的，往往藏在那些最容易被忽视的缝隙里：睡到自然醒，吃一顿滚烫的美食，听雨滴敲打屋檐。那些不被计算、不被规划的空白，才是生活悄悄留给我们的喘息口。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -105,11 +106,11 @@
                 <!-- Post 8 -->
                 <a href="post.html?id=8" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/treetops/1600/900" alt="把风还给风，把自己还给自己" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/treetops/1600/900" alt="把风还给风，把自己还给自己" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">读书观影</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">读书观影</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">把风还给风，把自己还给自己</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">日子明明不算太糟，心里却像悬着一块没落地的石头。直到翻开那本叫《随他们去》的书，心里紧绷了许久的那根弦才松了一下：不回消息，随他们去；不听劝告，也随他们去。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -124,11 +125,11 @@
                 <!-- Post 7 -->
                 <a href="post.html?id=7" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/lamplight/1600/900" alt="七年的分寸" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/lamplight/1600/900" alt="七年的分寸" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">短篇故事</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">短篇故事</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">七年的分寸</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">深秋的雨下到第三天，林微在晚上十点一刻按响了陈屿的门铃。七年教会了他所有的分寸：可以做她的退路，可以接住她所有的狼狈，但绝不能趁虚而入。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -143,11 +144,11 @@
                 <!-- Post 2 -->
                 <a href="post.html?id=2" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/seaside2026/1600/900" alt="一个人的周末：去海边小镇发两天呆" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/seaside2026/1600/900" alt="一个人的周末：去海边小镇发两天呆" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">旅行手记</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">旅行手记</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">一个人的周末：去海边小镇发两天呆</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">临时起意买了一张去海边小镇的车票，没有攻略，也没有同伴。两天时间里，我做的事情大概只有走路、看海和吃海鲜，却是很久以来最轻松的一个周末。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -162,11 +163,11 @@
                 <!-- Post 3 -->
                 <a href="post.html?id=3" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/kitchen2026/1600/900" alt="厨房新手的第一年：五道让我有成就感的家常菜" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/kitchen2026/1600/900" alt="厨房新手的第一年：五道让我有成就感的家常菜" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">人间食味</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">人间食味</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">厨房新手的第一年：五道让我有成就感的家常菜</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">最初走进厨房，原因其实简单得很——外卖吃腻了。从一盘炒糊过五回的番茄炒蛋开始，我把冷清许久的厨房重新“捡”了回来。家常菜并没有想象中那样高不可攀，难的从来只是迈出第一步。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -181,11 +182,11 @@
                 <!-- Post 4 -->
                 <a href="post.html?id=4" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/books2026/1600/900" alt="最近读完的三本书，和一部想二刷的电影" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/books2026/1600/900" alt="最近读完的三本书，和一部想二刷的电影" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">读书观影</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">读书观影</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">最近读完的三本书，和一部想二刷的电影</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">入秋以后，我重新拾起了睡前阅读的习惯。这次想分享最近读完的三本书，和一部看完之后久久没有缓过来的电影——它们都在某个时刻，轻轻推了我一下。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -200,11 +201,11 @@
                 <!-- Post 5 -->
                 <a href="post.html?id=5" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/writing2026/1600/900" alt="我为什么开始写博客：想把生活认真地记下来" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/writing2026/1600/900" alt="我为什么开始写博客：想把生活认真地记下来" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">生活随笔</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">生活随笔</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">我为什么开始写博客：想把生活认真地记下来</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">记忆远比想象中不可靠，很多当时以为会记一辈子的瞬间，后来都慢慢模糊了。所以我决定重新开始写博客，用文字把生活里值得记住的部分，认真地收起来。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -219,11 +220,11 @@
                 <!-- Post 6 -->
                 <a href="post.html?id=6" class="group block">
                     <article class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/3 bg-surface-container-low aspect-[4/3] overflow-hidden">
-                            <img src="https://picsum.photos/seed/citywalk2026/1600/900" alt="在熟悉的城市里散步：一次没有目的地的 City Walk" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="md:w-1/3 gallery-img-wrap aspect-[4/3]">
+                            <img src="https://picsum.photos/seed/citywalk2026/1600/900" alt="在熟悉的城市里散步：一次没有目的地的 City Walk" class="w-full h-full object-cover">
                         </div>
                         <div class="md:w-2/3">
-                            <div class="inline-block mb-4 px-3 py-1 bg-surface-container-low text-on-surface-variant font-label text-xs tracking-[0.2em] uppercase">旅行手记</div>
+                            <div class="inline-block mb-3 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-xs tracking-wide">旅行手记</div>
                             <h3 class="font-headline text-2xl mb-4 group-hover:translate-x-1 transition-transform duration-300">在熟悉的城市里散步：一次没有目的地的 City Walk</h3>
                             <p class="font-body text-base text-on-surface-variant mb-6 leading-relaxed">在这座城市住了这么久，其实有很多角落从来没有去过。这个周末我故意不带目的地出门，沿着老街巷一路走，才发现熟悉的地方也有陌生的风景。</p>
                             <div class="flex items-center gap-4 text-on-surface-variant font-label text-sm tracking-tight opacity-70">
@@ -243,27 +244,27 @@
                 <p class="font-body text-on-surface-variant">按主题翻一翻，看看有没有你感兴趣的内容</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="categories.html?cat=生活随笔" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                <a href="categories.html?cat=生活随笔" class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">生活随笔</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">日常里的碎碎念，成长、心情与生活点滴</p>
                     <span class="font-label text-xs text-primary" data-cat-count="生活随笔">— 篇文章</span>
                 </a>
-                <a href="categories.html?cat=旅行手记" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                <a href="categories.html?cat=旅行手记" class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">旅行手记</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">走过的城市、看过的风景，和路上遇到的人</p>
                     <span class="font-label text-xs text-primary" data-cat-count="旅行手记">— 篇文章</span>
                 </a>
-                <a href="categories.html?cat=人间食味" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                <a href="categories.html?cat=人间食味" class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">人间食味</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">厨房里的尝试、街角的小店，和记忆里的味道</p>
                     <span class="font-label text-xs text-primary" data-cat-count="人间食味">— 篇文章</span>
                 </a>
-                <a href="categories.html?cat=读书观影" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                <a href="categories.html?cat=读书观影" class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">读书观影</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">一本书、一部电影带来的触动与思考</p>
                     <span class="font-label text-xs text-primary" data-cat-count="读书观影">— 篇文章</span>
                 </a>
-                <a href="categories.html?cat=短篇故事" class="bg-surface-container-low p-8 hover:bg-surface-container-lowest transition-colors duration-300 group">
+                <a href="categories.html?cat=短篇故事" class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-7 hover:bg-surface-container-low transition-colors duration-300 group">
                     <h3 class="font-headline text-xl mb-3 group-hover:translate-x-1 transition-transform duration-300">短篇故事</h3>
                     <p class="font-body text-sm text-on-surface-variant mb-4">虚构的人物，和一些没能说出口的话</p>
                     <span class="font-label text-xs text-primary" data-cat-count="短篇故事">— 篇文章</span>
@@ -272,16 +273,16 @@
         </section>
     </main>
 
-    <footer class="w-full py-16 px-6 mt-16 bg-surface">
-        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full opacity-60">
-            <div class="font-body text-xs tracking-tighter text-primary mb-8 md:mb-0">
+    <footer class="w-full py-10 px-6 mt-16 border-t border-outline-variant bg-surface">
+        <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto w-full text-on-surface-variant">
+            <div class="font-body text-xs mb-6 md:mb-0">
                 © 2026 The Silent Curator. All rights reserved.
             </div>
-            <div class="flex gap-8">
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">小红书</a>
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">B站</a>
-                <a href="#" class="font-body text-xs tracking-tighter text-primary hover:underline decoration-1 underline-offset-4 transition-all duration-200">RSS</a>
-                <button id="ownerEntry" aria-label="管理入口" title="管理入口" class="font-body text-xs tracking-tighter text-primary hover:text-on-surface transition-colors duration-200 leading-none"><span class="material-symbols-outlined text-sm align-middle">lock</span></button>
+            <div class="flex items-center gap-6">
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">小红书</a>
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">B站</a>
+                <a href="#" class="font-body text-xs hover:text-on-surface transition-colors">RSS</a>
+                <button id="ownerEntry" aria-label="管理入口" title="管理入口" class="text-xs hover:text-on-surface transition-colors leading-none"><span class="material-symbols-outlined text-sm align-middle">lock</span></button>
             </div>
         </div>
     </footer>
